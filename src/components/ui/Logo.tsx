@@ -1,4 +1,5 @@
 import { COMPANY } from "@/constants/company";
+import { LOGO_HEX_PATH, LOGO_LETTERS_PATH, LOGO_VIEWBOX } from "@/constants/logo";
 import { cn } from "@/lib/utils";
 
 interface LogoProps {
@@ -6,15 +7,17 @@ interface LogoProps {
   className?: string;
 }
 
-// Monogram NH trên nền vàng — cùng hình học với src/app/icon.svg.
-export function LogoMark({ className }: { className?: string }) {
+interface LogoMarkProps {
+  onDark?: boolean;
+  className?: string;
+}
+
+// Nền sáng: lục giác than chì + chữ vàng. Nền tối: đảo màu.
+export function LogoMark({ onDark = false, className }: LogoMarkProps) {
   return (
-    <svg viewBox="0 0 64 64" aria-hidden="true" className={className}>
-      <rect width="64" height="64" rx="8" fill="#FFD60A" />
-      <path
-        fill="#1B2326"
-        d="M10 14h7v36h-7zM23 14h7v36h-7zM10 14h7l13 36h-7zM34 14h7v36h-7zM47 14h7v36h-7zM41 29h6v6h-6z"
-      />
+    <svg viewBox={LOGO_VIEWBOX} aria-hidden="true" className={className}>
+      <path d={LOGO_HEX_PATH} className={onDark ? "fill-accent" : "fill-ink"} />
+      <path d={LOGO_LETTERS_PATH} className={onDark ? "fill-ink" : "fill-accent"} />
     </svg>
   );
 }
@@ -22,7 +25,7 @@ export function LogoMark({ className }: { className?: string }) {
 export function Logo({ onDark = false, className }: LogoProps) {
   return (
     <span className={cn("flex items-center gap-2.5", className)}>
-      <LogoMark className="size-8 flex-none sm:size-9" />
+      <LogoMark onDark={onDark} className="size-8 flex-none sm:size-10" />
       <span className="flex flex-col leading-none">
         <span className={cn("font-display text-lg font-extrabold tracking-[0.5px] whitespace-nowrap sm:text-[22px] sm:tracking-[1px]", onDark ? "text-white" : "text-ink")}>
           {COMPANY.brandName.toUpperCase()}

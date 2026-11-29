@@ -1,9 +1,9 @@
 import { FeatureCard } from "@/components/ui/FeatureCard";
-import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
+import { SiteImage } from "@/components/ui/SiteImage";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { REPAIR_SERVICES } from "@/constants/content";
-import { SectionId, SectionTone } from "@/constants/enums";
+import { ImageSlot, SectionId, SectionTone } from "@/constants/enums";
 
 const HEADING_ID = "repair-heading";
 
@@ -25,8 +25,9 @@ export function Repair() {
           onDark
           display
         />
-        <ImagePlaceholder
-          label="Ảnh: hàn, phục hồi chi tiết"
+        <SiteImage
+          slot={ImageSlot.Repair}
+          sizes="(min-width: 1024px) 50vw, 100vw"
           onDark
           className="m-2.5 aspect-[16/10] rounded outline-2 outline-offset-[10px] outline-accent"
         />

@@ -2,7 +2,8 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { COMPANY } from "@/constants/company";
 import { HERO_STATS } from "@/constants/content";
-import { ButtonSize, ButtonVariant, SectionId } from "@/constants/enums";
+import { SiteImage } from "@/components/ui/SiteImage";
+import { ButtonSize, ButtonVariant, ImageSlot, SectionId } from "@/constants/enums";
 import { getPhoneHref, toHash } from "@/lib/utils";
 
 const HEADING_ID = "hero-heading";
@@ -10,10 +11,10 @@ const HEADING_ID = "hero-heading";
 export function Hero() {
   return (
     <section aria-labelledby={HEADING_ID} className="relative bg-ink text-white">
-      {/* TODO: thay bằng ảnh nền tối (máy đào / xưởng) qua next/image priority */}
-      <div aria-hidden="true" className="absolute inset-0 hidden items-center justify-end pr-[6%] text-[15px] text-ink-faint lg:flex">
-        Ảnh nền tối: máy đào / xưởng sửa chữa
+      <div className="absolute inset-0">
+        <SiteImage slot={ImageSlot.Hero} sizes="100vw" priority showPlaceholder={false} className="size-full" />
       </div>
+      <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-ink/95 via-ink/75 to-ink/40" />
 
       <Container className="relative pt-20 pb-16 md:pt-[110px] md:pb-[72px]">
         <p className="mb-5 text-[13px] font-bold tracking-[3px] text-accent uppercase">

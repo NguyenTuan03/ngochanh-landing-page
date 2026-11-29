@@ -1,8 +1,8 @@
 import { ContactForm } from "@/components/sections/ContactForm";
-import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
+import { SiteImage } from "@/components/ui/SiteImage";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { SectionId } from "@/constants/enums";
+import { ImageSlot, SectionId } from "@/constants/enums";
 
 const HEADING_ID = "contact-heading";
 
@@ -19,7 +19,7 @@ export function Contact() {
         />
         <ContactForm />
       </div>
-      <ImagePlaceholder label="Ảnh: máy đào tại công trình Khánh Hòa" className="min-h-[320px] rounded-2xl lg:min-h-[480px]" />
+      <SiteImage slot={ImageSlot.Contact} sizes="(min-width: 1024px) 50vw, 100vw" className="min-h-[320px] rounded-2xl lg:min-h-[480px]" />
     </Section>
   );
 }

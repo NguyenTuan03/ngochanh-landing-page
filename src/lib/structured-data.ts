@@ -1,4 +1,6 @@
 import { COMPANY } from "@/constants/company";
+import { ImageSlot } from "@/constants/enums";
+import { IMAGE_ASSETS } from "@/constants/images";
 import { CONSTRUCTION_SERVICES, FAQ_ITEMS, REPAIR_SERVICES, SERVICE_AREAS } from "@/constants/content";
 
 type JsonLdNode = Record<string, unknown>;
@@ -16,6 +18,9 @@ function buildBusiness(): JsonLdNode {
     alternateName: COMPANY.brandName,
     description: COMPANY.description,
     url: COMPANY.siteUrl,
+    logo: `${COMPANY.siteUrl}/apple-icon.png`,
+    image: `${COMPANY.siteUrl}${IMAGE_ASSETS[ImageSlot.Hero].src}`,
+    email: COMPANY.email,
     foundingDate: String(COMPANY.foundedYear),
     address: {
       "@type": "PostalAddress",

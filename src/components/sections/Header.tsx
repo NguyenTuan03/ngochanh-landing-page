@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Menu } from "lucide-react";
+import { Logo } from "@/components/ui/Logo";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { COMPANY } from "@/constants/company";
@@ -23,9 +24,9 @@ function NavLinks() {
 export function Header() {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-stone">
-      <Container className="flex items-center justify-between gap-4 py-2.5">
-        <Link href="/" className="flex min-h-11 items-center font-display text-[22px] font-extrabold tracking-[1px] whitespace-nowrap text-ink no-underline sm:text-[26px]">
-          {COMPANY.brandName.toUpperCase()}
+      <Container className="flex items-center justify-between gap-3 py-2.5">
+        <Link href="/" aria-label={`${COMPANY.brandName} – về đầu trang`} className="flex min-h-11 items-center no-underline">
+          <Logo />
         </Link>
 
         <nav aria-label="Điều hướng chính" className="hidden lg:block">
@@ -34,7 +35,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <span className="hidden sm:contents">
             <ButtonLink href={getPhoneHref(SectionId.Contact)} variant={ButtonVariant.Outline}>
               Gọi ngay

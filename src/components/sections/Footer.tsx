@@ -1,3 +1,4 @@
+import { Logo } from "@/components/ui/Logo";
 import { Container } from "@/components/ui/Container";
 import { COMPANY } from "@/constants/company";
 import { FOOTER_COLUMNS } from "@/constants/content";
@@ -8,7 +9,7 @@ export function Footer() {
     <footer className="bg-ink text-ink-faint">
       <Container className="grid gap-8 pt-16 pb-8 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="mb-3 font-display text-[28px] font-extrabold text-white">{COMPANY.brandName.toUpperCase()}</p>
+          <Logo onDark className="mb-4" />
           <address className="text-sm leading-[1.7] not-italic">
             {COMPANY.legalName}
             <br />

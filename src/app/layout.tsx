@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { COMPANY } from "@/constants/company";
-import { SectionId } from "@/constants/enums";
+import { ImageSlot, SectionId } from "@/constants/enums";
+import { IMAGE_ASSETS } from "@/constants/images";
 import { toHash } from "@/lib/utils";
 import "@fontsource/barlow-condensed/600.css";
 import "@fontsource/barlow-condensed/700.css";
@@ -27,7 +28,9 @@ export const metadata: Metadata = {
     siteName: COMPANY.legalName,
     title: TITLE,
     description: COMPANY.description,
+    images: [{ url: IMAGE_ASSETS[ImageSlot.Hero].src, width: 2000, height: 1500, alt: IMAGE_ASSETS[ImageSlot.Hero].alt }],
   },
+  twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
 };
 

@@ -64,3 +64,12 @@ export enum HeadingAlign {
   Start = "start",
   Center = "center",
 }
+
+export enum ImageSlot {
+  Hero = "hero",
+  AboutMechanic = "about-mechanic",
+  AboutTeam = "about-team",
+  AboutSite = "about-site",
+  Repair = "repair",
+  Contact = "contact",
+}

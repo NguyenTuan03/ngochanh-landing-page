@@ -1,6 +1,12 @@
 import type { LucideIcon } from "lucide-react";
 import type { Region, SectionId, ServiceType } from "@/constants/enums";
 
+export interface ImageAsset {
+  src: string;
+  alt: string;
+  placeholder: string;
+}
+
 export interface NavItem {
   id: SectionId;
   label: string;

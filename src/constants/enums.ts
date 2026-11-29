@@ -1,0 +1,66 @@
+export enum SectionId {
+  Main = "noi-dung",
+  About = "gioi-thieu",
+  Repair = "sua-chua",
+  Construction = "thi-cong",
+  Clients = "khach-hang",
+  Projects = "du-an",
+  Testimonials = "danh-gia",
+  Faq = "hoi-dap",
+  Contact = "lien-he",
+}
+
+export enum ServiceType {
+  Repair = "sua-chua",
+  Construction = "thi-cong",
+  Other = "khac",
+}
+
+export enum Region {
+  NhaTrang = "nha-trang",
+  CamRanh = "cam-ranh",
+  NinhHoa = "ninh-hoa",
+  DienKhanh = "dien-khanh",
+  CamLam = "cam-lam",
+  VanNinh = "van-ninh",
+  Other = "khac",
+}
+
+export enum ContactField {
+  Name = "name",
+  Phone = "phone",
+  Service = "service",
+  Region = "region",
+  Message = "message",
+  Honeypot = "website",
+  StartedAt = "startedAt",
+}
+
+export enum FormStatus {
+  Idle = "idle",
+  Success = "success",
+  Error = "error",
+}
+
+export enum SectionTone {
+  Light = "light",
+  Stone = "stone",
+  Dark = "dark",
+}
+
+export enum ButtonVariant {
+  Primary = "primary",
+  Outline = "outline",
+  OutlineOnDark = "outline-on-dark",
+  Dark = "dark",
+}
+
+export enum ButtonSize {
+  Md = "md",
+  Lg = "lg",
+}
+
+export enum HeadingAlign {
+  Start = "start",
+  Center = "center",
+}

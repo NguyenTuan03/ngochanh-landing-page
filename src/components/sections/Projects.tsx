@@ -1,0 +1,27 @@
+import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
+import { Section } from "@/components/ui/Section";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { PROJECTS } from "@/constants/content";
+import { SectionId } from "@/constants/enums";
+
+const HEADING_ID = "projects-heading";
+
+export function Projects() {
+  return (
+    <Section id={SectionId.Projects} labelledBy={HEADING_ID}>
+      <SectionHeading id={HEADING_ID} eyebrow="Dự án" title="Công trình gần đây" className="mb-8" />
+
+      <ul className="grid gap-6 md:grid-cols-3">
+        {PROJECTS.map((project, index) => (
+          <li key={`${project.location}-${index}`} className="relative aspect-[4/5] overflow-hidden rounded-2xl">
+            <ImagePlaceholder label={`Ảnh dự án tại ${project.location}`} className="absolute inset-0 pb-24" />
+            <div className="absolute inset-x-4 bottom-4 rounded-xl bg-white p-[18px]">
+              <p className="font-display text-[22px] font-bold text-ochre">{project.location}</p>
+              <h3 className="font-semibold">{project.title}</h3>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}

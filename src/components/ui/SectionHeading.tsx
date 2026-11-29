@@ -4,7 +4,6 @@ import { cn } from "@/lib/utils";
 
 interface SectionHeadingProps {
   id: string;
-  eyebrow: string;
   title: ReactNode;
   description?: string;
   align?: HeadingAlign;
@@ -15,7 +14,6 @@ interface SectionHeadingProps {
 
 export function SectionHeading({
   id,
-  eyebrow,
   title,
   description,
   align = HeadingAlign.Start,
@@ -27,9 +25,6 @@ export function SectionHeading({
 
   return (
     <div className={cn(isCenter && "mx-auto max-w-[760px] text-center", className)}>
-      <p className={cn("mb-3 text-[13px] font-bold tracking-[2px] uppercase", onDark ? "text-accent" : "text-ochre")}>
-        {eyebrow}
-      </p>
       <h2
         id={id}
         className={cn(

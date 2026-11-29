@@ -1,23 +1,8 @@
-import {
-  Building2,
-  Cable,
-  Cog,
-  Cpu,
-  Droplets,
-  Factory,
-  Flame,
-  HardHat,
-  House,
-  Landmark,
-  Truck,
-  Wrench,
-} from "lucide-react";
 import { COMPANY } from "@/constants/company";
 import { Region, SectionId, ServiceType } from "@/constants/enums";
 import { getEmailHref, getFullAddress } from "@/lib/utils";
 import type {
   FaqItem,
-  FeatureItem,
   FooterColumn,
   NavItem,
   ProjectItem,
@@ -37,18 +22,17 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const HERO_STATS: string[] = [
   `Thành lập ${COMPANY.foundedYear}`,
-  "[Số] thợ kỹ thuật",
   "Sửa lưu động tận công trình",
   "Phục vụ toàn tỉnh Khánh Hòa",
 ];
 
-export const REPAIR_SERVICES: FeatureItem[] = [
-  { icon: Cog, title: "Đại tu động cơ", description: "Kiểm tra, thay thế, phục hồi động cơ diesel máy công trình." },
-  { icon: Droplets, title: "Hệ thống thủy lực", description: "Bơm, xi lanh, van, ống dầu: chẩn đoán và sửa chữa rò rỉ, yếu áp." },
-  { icon: Cable, title: "Gầm & bánh xích", description: "Thay xích, con lăn, bánh sao, căng chỉnh gầm máy đào, máy ủi." },
-  { icon: Flame, title: "Hàn & gia công cơ khí", description: "Hàn đắp gầu, phục hồi cần, gia công chi tiết theo mẫu." },
-  { icon: Cpu, title: "Điện & chẩn đoán", description: "Kiểm tra hệ thống điện, cảm biến, bảng điều khiển." },
-  { icon: Wrench, title: "Sửa chữa lưu động", description: "Thợ mang đồ nghề đến tận công trình khi máy hỏng." },
+export const REPAIR_SERVICES: TextItem[] = [
+  { title: "Động cơ diesel", description: "Đại tu, thay piston, xéc-măng, bơm cao áp; máy yếu, khói đen, hao dầu." },
+  { title: "Thủy lực", description: "Bơm, xi lanh, van chia, ống dầu: tìm chỗ rò, khắc phục máy yếu áp." },
+  { title: "Gầm và bánh xích", description: "Thay xích, con lăn, bánh sao, căng chỉnh gầm máy đào, máy ủi." },
+  { title: "Hàn, gia công", description: "Hàn đắp gầu, phục hồi cần, tiện chi tiết theo mẫu." },
+  { title: "Điện, cảm biến", description: "Dò chập, thay cảm biến, sửa bảng điều khiển." },
+  { title: "Sửa lưu động", description: "Thợ chở đồ nghề đến công trình khi máy nằm tại chỗ." },
 ];
 
 export const CONSTRUCTION_SERVICES: TextItem[] = [
@@ -60,13 +44,13 @@ export const CONSTRUCTION_SERVICES: TextItem[] = [
   { title: "Hạ tầng dân dụng", description: "Thi công đường nội bộ, công trình công ích quy mô vừa và nhỏ." },
 ];
 
-export const CLIENT_GROUPS: FeatureItem[] = [
-  { icon: HardHat, title: "Nhà thầu xây dựng", description: "Cung cấp máy và thợ cho phần đất, nền móng." },
-  { icon: Building2, title: "Chủ đầu tư dự án", description: "Chuẩn bị mặt bằng cho khu dân cư, nhà xưởng." },
-  { icon: House, title: "Hộ gia đình", description: "Đào móng, san nền, phá dỡ nhà cũ." },
-  { icon: Truck, title: "Chủ máy, đội xe", description: "Sửa chữa, bảo dưỡng định kỳ cho đội máy." },
-  { icon: Landmark, title: "Công trình công ích", description: "Đường, mương thoát nước, hạ tầng địa phương." },
-  { icon: Factory, title: "Doanh nghiệp, KCN", description: "Hạ tầng nội bộ và bảo trì thiết bị." },
+export const CLIENT_GROUPS: TextItem[] = [
+  { title: "Nhà thầu xây dựng", description: "Cung cấp máy và thợ cho phần đất, nền móng." },
+  { title: "Chủ đầu tư dự án", description: "Chuẩn bị mặt bằng cho khu dân cư, nhà xưởng." },
+  { title: "Hộ gia đình", description: "Đào móng, san nền, phá dỡ nhà cũ." },
+  { title: "Chủ máy, đội xe", description: "Sửa chữa, bảo dưỡng định kỳ cho đội máy." },
+  { title: "Công trình công ích", description: "Đường, mương thoát nước, hạ tầng địa phương." },
+  { title: "Doanh nghiệp, KCN", description: "Hạ tầng nội bộ và bảo trì thiết bị." },
 ];
 
 // TODO: thay bằng công trình thật + ảnh thật.

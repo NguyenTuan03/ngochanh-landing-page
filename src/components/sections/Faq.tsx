@@ -18,7 +18,7 @@ export function Faq() {
   return (
     <Section id={SectionId.Faq} labelledBy={HEADING_ID} className="grid gap-10 lg:grid-cols-[1fr_2fr]">
       <div>
-        <SectionHeading id={HEADING_ID} eyebrow="Hỏi đáp" title="Câu hỏi thường gặp" className="mb-4" />
+        <SectionHeading id={HEADING_ID} title="Câu hỏi thường gặp" className="mb-4" />
         <p className="text-sm text-muted">
           Cập nhật lần cuối: <time dateTime={COMPANY.lastUpdated}>{formatDateVi(COMPANY.lastUpdated)}</time>
         </p>

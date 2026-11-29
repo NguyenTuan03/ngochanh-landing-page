@@ -10,7 +10,6 @@ export function Testimonials() {
     <Section id={SectionId.Testimonials} labelledBy={HEADING_ID} tone={SectionTone.Stone}>
       <SectionHeading
         id={HEADING_ID}
-        eyebrow="Khách hàng nói gì"
         title="Uy tín từ những công trình đã làm"
         align={HeadingAlign.Center}
         className="mb-10"

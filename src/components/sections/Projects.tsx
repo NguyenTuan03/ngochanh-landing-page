@@ -9,7 +9,7 @@ const HEADING_ID = "projects-heading";
 export function Projects() {
   return (
     <Section id={SectionId.Projects} labelledBy={HEADING_ID}>
-      <SectionHeading id={HEADING_ID} eyebrow="Dự án" title="Công trình gần đây" className="mb-8" />
+      <SectionHeading id={HEADING_ID} title="Công trình gần đây" className="mb-8" />
 
       <ul className="grid gap-6 md:grid-cols-3">
         {PROJECTS.map((project, index) => (

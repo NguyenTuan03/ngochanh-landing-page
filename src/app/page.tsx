@@ -9,7 +9,6 @@ import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
 import { Repair } from "@/components/sections/Repair";
-import { Testimonials } from "@/components/sections/Testimonials";
 import { SectionId } from "@/constants/enums";
 import { buildStructuredData } from "@/lib/structured-data";
 import { toJsonLd } from "@/lib/utils";
@@ -27,7 +26,7 @@ export default function HomePage() {
         <Clients />
         <CtaBand />
         <Projects />
-        <Testimonials />
+        {/* Testimonials: bật lại khi có nhận xét thật của khách (taste-skill: không dùng nhận xét bịa). */}
         <Faq />
         <Contact />
       </main>

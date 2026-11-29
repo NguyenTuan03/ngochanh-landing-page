@@ -37,7 +37,7 @@ export function Hero() {
       </Container>
 
       <div className="relative border-t border-ink-line">
-        <ul className="mx-auto grid max-w-[1200px] grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mx-auto grid max-w-[1200px] grid-cols-1 sm:grid-cols-3">
           {HERO_STATS.map((stat) => (
             <li key={stat} className="flex items-center gap-3 border-ink-line px-6 py-5 text-[15px] text-[#e3e6e7] sm:border-r sm:last:border-r-0">
               <span aria-hidden="true" className="size-2 flex-none bg-accent" />

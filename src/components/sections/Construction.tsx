@@ -12,7 +12,7 @@ export function Construction() {
   return (
     <Section id={SectionId.Construction} labelledBy={HEADING_ID}>
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <SectionHeading id={HEADING_ID} eyebrow="Thi công máy đào" title="Dịch vụ thi công cho mọi công trình" />
+        <SectionHeading id={HEADING_ID} title="Thi công đào đắp bằng máy đào" />
         <TextLink href={toHash(SectionId.Contact)}>Khảo sát miễn phí</TextLink>
       </div>
       <Accordion items={CONSTRUCTION_SERVICES} />

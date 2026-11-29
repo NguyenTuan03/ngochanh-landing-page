@@ -1,7 +1,7 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { FeatureCard } from "@/components/ui/FeatureCard";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ServiceRows } from "@/components/ui/ServiceRows";
 import { CLIENT_GROUPS, SERVICE_AREAS } from "@/constants/content";
 import { ButtonSize, ButtonVariant, SectionId, SectionTone } from "@/constants/enums";
 import { toHash } from "@/lib/utils";
@@ -20,8 +20,7 @@ export function Clients() {
       <div>
         <SectionHeading
           id={HEADING_ID}
-          eyebrow="Khách hàng"
-          title="Đồng hành cùng công trình khắp Khánh Hòa"
+          title="Nhận việc cho nhà thầu, chủ đầu tư và hộ gia đình"
           description={formatAreas(SERVICE_AREAS)}
           className="mb-7"
         />
@@ -30,13 +29,7 @@ export function Clients() {
         </ButtonLink>
       </div>
 
-      <ul className="grid gap-4 sm:grid-cols-2">
-        {CLIENT_GROUPS.map((item) => (
-          <li key={item.title}>
-            <FeatureCard item={item} />
-          </li>
-        ))}
-      </ul>
+      <ServiceRows items={CLIENT_GROUPS} />
     </Section>
   );
 }

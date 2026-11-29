@@ -12,9 +12,8 @@ export function Contact() {
       <div>
         <SectionHeading
           id={HEADING_ID}
-          eyebrow="Liên hệ"
-          title="Bắt đầu công việc của bạn"
-          description="Để lại thông tin, chúng tôi gọi lại tư vấn và báo giá."
+          title="Gửi yêu cầu báo giá"
+          description="Để lại số điện thoại và việc cần làm, chúng tôi gọi lại báo giá."
           className="mb-7"
         />
         <ContactForm />

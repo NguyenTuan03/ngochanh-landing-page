@@ -1,3 +1,4 @@
+import { Weekday } from "@/constants/enums";
 import type { CompanyInfo } from "@/types/content";
 
 const DEFAULT_SITE_URL = "http://localhost:3000";
@@ -21,8 +22,13 @@ export const COMPANY: CompanyInfo = {
     "Sửa chữa máy đào, máy ủi, xe lu và thi công đào đắp, san lấp mặt bằng tại Nha Trang và toàn tỉnh Khánh Hòa.",
   lastUpdated: "2026-11-30",
   geo: { latitude: 12.232774, longitude: 109.16916 },
-  // TODO: xác nhận giờ làm việc thật.
-  openingHours: [],
+  openingHours: [
+    {
+      days: [Weekday.Monday, Weekday.Tuesday, Weekday.Wednesday, Weekday.Thursday, Weekday.Friday, Weekday.Saturday],
+      opens: "08:00",
+      closes: "17:30",
+    },
+  ],
   // TODO: thêm link Google Business Profile / Zalo OA khi có.
   sameAs: ["https://www.facebook.com/okieuhanh"],
 };

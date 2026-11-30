@@ -1,11 +1,11 @@
 name: Deploy production
 
-# Push tag v* (vd: v1.0.0) → gọi webhook Amplify build branch main.
+# Publish release (từ bản nháp do draft-release.yml tạo) → gọi webhook Amplify build branch main.
 # Webhook luôn build commit mới nhất của main, nên tag phải nằm đúng HEAD của main.
 on:
-  push:
-    tags:
-      - "v*"
+  release:
+    types:
+      - published
 
 jobs:
   deploy:

@@ -1,3 +1,4 @@
+import { AREA_LINKS } from "@/constants/area-pages";
 import { COMPANY } from "@/constants/company";
 import { Region, SectionId, ServicePageSlug, ServiceType } from "@/constants/enums";
 import { getEmailHref, getFullAddress, getServicePath } from "@/lib/utils";
@@ -81,6 +82,8 @@ export const REGION_OPTIONS: RegionOption[] = [
   { value: Region.DienKhanh, label: "Diên Khánh" },
   { value: Region.CamLam, label: "Cam Lâm" },
   { value: Region.VanNinh, label: "Vạn Ninh" },
+  { value: Region.KhanhVinh, label: "Khánh Vĩnh" },
+  { value: Region.KhanhSon, label: "Khánh Sơn" },
   { value: Region.Other, label: "Khu vực khác" },
 ];
 
@@ -118,7 +121,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "Thi công đào đắp, san lấp", href: getServicePath(ServicePageSlug.Earthwork) },
     ],
   },
-  { title: "Khu vực", lines: [{ label: "Nha Trang, Cam Ranh, Ninh Hòa" }, { label: "Diên Khánh, Cam Lâm, Vạn Ninh" }] },
+  { title: "Khu vực", lines: AREA_LINKS },
   {
     title: "Liên hệ",
     lines: [

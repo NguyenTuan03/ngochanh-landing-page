@@ -23,6 +23,8 @@ export enum Region {
   DienKhanh = "dien-khanh",
   CamLam = "cam-lam",
   VanNinh = "van-ninh",
+  KhanhVinh = "khanh-vinh",
+  KhanhSon = "khanh-son",
   Other = "khac",
 }
 

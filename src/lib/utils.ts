@@ -29,6 +29,10 @@ export function getServicePath(slug: string): string {
   return `/dich-vu/${slug}`;
 }
 
+export function getAreaPath(region: string): string {
+  return `/khu-vuc/${region}`;
+}
+
 export function formatDateVi(isoDate: string): string {
   return isoDate.split("-").reverse().join("/");
 }

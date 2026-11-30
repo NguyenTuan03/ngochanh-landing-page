@@ -1,22 +1,20 @@
-import Link from "next/link";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { DetailHero } from "@/components/sections/DetailHero";
 import { Accordion } from "@/components/ui/Accordion";
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { LinkList } from "@/components/ui/LinkList";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ServiceRows } from "@/components/ui/ServiceRows";
-import { SiteImage } from "@/components/ui/SiteImage";
-import { COMPANY } from "@/constants/company";
-import { SERVICE_AREAS } from "@/constants/content";
-import { ButtonSize, ButtonVariant, HeadingTag, SectionId, SectionTone } from "@/constants/enums";
-import { SERVICE_PAGES } from "@/constants/service-pages";
-import { getFullAddress, getPhoneHref, getServicePath, toHash } from "@/lib/utils";
-import type { ServicePage, TextItem } from "@/types/content";
+import { AREA_LINKS } from "@/constants/area-pages";
+import { SERVICE_LINKS } from "@/constants/service-pages";
+import { SectionTone } from "@/constants/enums";
+import { getFullAddress, getServicePath } from "@/lib/utils";
+import type { LinkItem, ServicePage, TextItem } from "@/types/content";
 
-const HEADING_ID = "service-heading";
 const ITEMS_HEADING_ID = "service-items-heading";
 const FAQ_HEADING_ID = "service-faq-heading";
 const RELATED_HEADING_ID = "service-related-heading";
+const AREAS_HEADING_ID = "service-areas-heading";
 
 interface ServiceDetailProps {
   page: ServicePage;
@@ -24,38 +22,11 @@ interface ServiceDetailProps {
 
 export function ServiceDetail({ page }: ServiceDetailProps) {
   const faqItems: TextItem[] = page.faqs.map((faq) => ({ title: faq.question, description: faq.answer }));
-  const relatedPages: ServicePage[] = SERVICE_PAGES.filter((other) => other.slug !== page.slug);
+  const relatedLinks: LinkItem[] = SERVICE_LINKS.filter((link) => link.href !== getServicePath(page.slug));
 
   return (
     <>
-      <Section labelledBy={HEADING_ID} tone={SectionTone.Stone} className="grid items-center gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-6">
-          <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted">
-            <ol className="flex flex-wrap gap-2">
-              <li>
-                <Link href="/" className="hover:text-ink">Trang chủ</Link>
-                <span aria-hidden="true"> /</span>
-              </li>
-              <li aria-current="page" className="text-ink">{page.heading}</li>
-            </ol>
-          </nav>
-          <SectionHeading id={HEADING_ID} as={HeadingTag.H1} title={page.heading} description={page.intro} display />
-          <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href={getPhoneHref(SectionId.Contact)} size={ButtonSize.Lg} className="font-bold">
-              Gọi {COMPANY.phoneDisplay}
-            </ButtonLink>
-            <ButtonLink href={toHash(SectionId.Contact)} variant={ButtonVariant.Outline} size={ButtonSize.Lg}>
-              Gửi yêu cầu báo giá
-            </ButtonLink>
-          </div>
-        </div>
-        <SiteImage
-          slot={page.imageSlot}
-          sizes="(min-width: 1024px) 45vw, 100vw"
-          priority
-          className="aspect-4/3 rounded lg:col-span-5 lg:col-start-8"
-        />
-      </Section>
+      <DetailHero heading={page.heading} intro={page.intro} imageSlot={page.imageSlot} />
 
       <Section labelledBy={ITEMS_HEADING_ID} className="grid gap-10 lg:grid-cols-[1fr_2fr]">
         <SectionHeading id={ITEMS_HEADING_ID} title={page.itemsTitle} />
@@ -70,21 +41,16 @@ export function ServiceDetail({ page }: ServiceDetailProps) {
       <Section labelledBy={RELATED_HEADING_ID} className="grid gap-10 lg:grid-cols-2">
         <div>
           <SectionHeading id={RELATED_HEADING_ID} title="Dịch vụ khác" className="mb-6" />
-          <ul className="border-t border-line">
-            {relatedPages.map((other) => (
-              <li key={other.slug} className="border-b border-line">
-                <Link href={getServicePath(other.slug)} className="flex min-h-14 items-center text-lg font-medium hover:underline">
-                  {other.heading}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <LinkList items={relatedLinks} />
         </div>
         <div>
-          <h2 className="mb-6 text-[32px] leading-[1.15] font-semibold md:text-[44px]">Khu vực phục vụ</h2>
-          <p className="leading-[1.7] text-muted">
-            Xưởng tại {getFullAddress()}. Nhận việc ở {SERVICE_AREAS.join(", ")} và các xã lân cận trong tỉnh {COMPANY.address.province}.
-          </p>
+          <SectionHeading
+            id={AREAS_HEADING_ID}
+            title="Khu vực phục vụ"
+            description={`Xưởng tại ${getFullAddress()}. Thợ đến tận nơi trong toàn tỉnh, không tính phí di chuyển.`}
+            className="mb-6"
+          />
+          <LinkList items={AREA_LINKS} className="grid sm:grid-cols-2 sm:gap-x-6" />
         </div>
       </Section>
 

@@ -1,8 +1,8 @@
 import { COMPANY } from "@/constants/company";
 import { CONSTRUCTION_SERVICES, SERVICE_AREAS } from "@/constants/content";
 import { ImageSlot, ServicePageSlug, ServiceType } from "@/constants/enums";
-import { getFullAddress } from "@/lib/utils";
-import type { ServicePage } from "@/types/content";
+import { getFullAddress, getServicePath } from "@/lib/utils";
+import type { LinkItem, ServicePage } from "@/types/content";
 
 const AREAS_TEXT: string = SERVICE_AREAS.join(", ");
 
@@ -87,3 +87,5 @@ export const SERVICE_PAGES: ServicePage[] = [
 export function findServicePage(slug: string): ServicePage | undefined {
   return SERVICE_PAGES.find((page) => page.slug === slug);
 }
+
+export const SERVICE_LINKS: LinkItem[] = SERVICE_PAGES.map((page) => ({ label: page.heading, href: getServicePath(page.slug) }));

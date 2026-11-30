@@ -44,6 +44,11 @@ export interface FooterLine {
   href?: string;
 }
 
+export interface LinkItem {
+  label: string;
+  href: string;
+}
+
 export interface FooterColumn {
   title: string;
   lines: FooterLine[];
@@ -62,6 +67,7 @@ export interface CompanyAddress {
   ward: string;
   city: string;
   province: string;
+  postalCode: string;
   countryCode: string;
 }
 
@@ -86,6 +92,23 @@ export interface ServicePage {
   imageSlot: ImageSlot;
   itemsTitle: string;
   items: TextItem[];
+  faqs: FaqItem[];
+}
+
+export interface AreaPage {
+  region: Region;
+  name: string;
+  metaTitle: string;
+  metaDescription: string;
+  heading: string;
+  intro: string;
+  /** Quãng đường ước tính từ xưởng (km). */
+  distanceKm: number;
+  /** Thời gian thợ có mặt, ví dụ "trong 1 giờ". Để undefined khi chưa xác nhận. */
+  arrivalTime?: string;
+  imageSlot: ImageSlot;
+  jobsTitle: string;
+  jobs: TextItem[];
   faqs: FaqItem[];
 }
 

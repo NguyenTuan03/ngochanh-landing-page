@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { COMPANY } from "@/constants/company";
+import { AREA_PAGES } from "@/constants/area-pages";
 import { SERVICE_PAGES } from "@/constants/service-pages";
-import { getServicePath } from "@/lib/utils";
+import { getAreaPath, getServicePath } from "@/lib/utils";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(COMPANY.lastUpdated);
@@ -12,5 +13,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [{ url: COMPANY.siteUrl, lastModified, changeFrequency: "monthly", priority: 1 }, ...servicePages];
+  const areaPages: MetadataRoute.Sitemap = AREA_PAGES.map((page) => ({
+    url: `${COMPANY.siteUrl}${getAreaPath(page.region)}`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [{ url: COMPANY.siteUrl, lastModified, changeFrequency: "monthly", priority: 1 }, ...servicePages, ...areaPages];
 }

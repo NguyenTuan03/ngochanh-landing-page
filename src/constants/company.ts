@@ -12,6 +12,7 @@ export const COMPANY: CompanyInfo = {
     ward: "Nam Nha Trang",
     city: "Nha Trang",
     province: "Khánh Hòa",
+    postalCode: "57136",
     countryCode: "VN",
   },
   phoneDisplay: "0905 269 595",
@@ -29,6 +30,6 @@ export const COMPANY: CompanyInfo = {
       closes: "17:30",
     },
   ],
-  // TODO: thêm link Google Business Profile / Zalo OA khi có.
-  sameAs: ["https://www.facebook.com/okieuhanh"],
+  // TODO: thêm Fanpage / Zalo OA khi có.
+  sameAs: ["https://g.page/r/CeB1XMdzGh59EBM", "https://www.facebook.com/okieuhanh"],
 };

@@ -3,6 +3,7 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { COMPANY } from "@/constants/company";
 import { HeadingAlign, ImageSlot, SectionId } from "@/constants/enums";
+import { getFullAddress } from "@/lib/utils";
 
 const HEADING_ID = "about-heading";
 const IMAGE_CLASS = "rounded-2xl";
@@ -13,8 +14,8 @@ export function About() {
     <Section id={SectionId.About} labelledBy={HEADING_ID}>
       <SectionHeading
         id={HEADING_ID}
-        title="Xưởng sửa máy và đội máy đào ở Vĩnh Thái"
-        description={`Hoạt động từ năm ${COMPANY.foundedYear} tại ${COMPANY.address.ward}, ${COMPANY.address.city}. Nhận sửa máy công trình và đưa máy đi đào đắp quanh Nha Trang.`}
+        title="Xưởng sửa máy và đội máy đào ở Nam Nha Trang"
+        description={`Hoạt động từ năm ${COMPANY.foundedYear} tại ${getFullAddress()}. Nhận sửa máy công trình và đưa máy đi đào đắp quanh Nha Trang.`}
         align={HeadingAlign.Center}
         className="mb-12"
       />

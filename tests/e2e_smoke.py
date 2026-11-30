@@ -161,7 +161,7 @@ def main():
         # 2. Nav links
         d = []
         for nid in NAV_IDS:
-            links = page.locator(f'a[href="#{nid}"]').count()
+            links = page.locator(f'a[href="/#{nid}"], a[href="#{nid}"]').count()
             exists = page.evaluate(f"!!document.getElementById('{nid}')")
             if links == 0:
                 d.append(f"no link to #{nid}")

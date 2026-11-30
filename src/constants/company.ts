@@ -7,8 +7,8 @@ export const COMPANY: CompanyInfo = {
   brandName: "Ngọc Hạnh NT",
   foundedYear: 2013,
   address: {
-    street: "Vĩnh Xuân",
-    ward: "Vĩnh Thái",
+    street: "75 Phong Châu",
+    ward: "Nam Nha Trang",
     city: "Nha Trang",
     province: "Khánh Hòa",
     countryCode: "VN",
@@ -19,5 +19,10 @@ export const COMPANY: CompanyInfo = {
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? DEFAULT_SITE_URL).replace(/\/$/, ""),
   description:
     "Sửa chữa máy đào, máy ủi, xe lu và thi công đào đắp, san lấp mặt bằng tại Nha Trang và toàn tỉnh Khánh Hòa.",
-  lastUpdated: "2026-11-29",
+  lastUpdated: "2026-11-30",
+  geo: { latitude: 12.232774, longitude: 109.16916 },
+  // TODO: xác nhận giờ làm việc thật.
+  openingHours: [],
+  // TODO: thêm link Google Business Profile / Zalo OA khi có.
+  sameAs: ["https://www.facebook.com/okieuhanh"],
 };

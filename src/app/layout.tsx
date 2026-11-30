@@ -4,7 +4,7 @@ import { IS_INDEXABLE } from "@/constants/app-env";
 import { COMPANY } from "@/constants/company";
 import { ImageSlot, SectionId } from "@/constants/enums";
 import { IMAGE_ASSETS } from "@/constants/images";
-import { toHash } from "@/lib/utils";
+import { toAnchor } from "@/lib/utils";
 import "@fontsource/barlow-condensed/600.css";
 import "@fontsource/barlow-condensed/700.css";
 import "@fontsource/barlow-condensed/800.css";
@@ -48,7 +48,7 @@ export default function RootLayout({ children }: Readonly<RootLayoutProps>) {
     <html lang="vi" className="antialiased">
       <body>
         <a
-          href={toHash(SectionId.Main)}
+          href={toAnchor(SectionId.Main)}
           className="sr-only z-50 rounded-md bg-accent px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           Bỏ qua đến nội dung chính

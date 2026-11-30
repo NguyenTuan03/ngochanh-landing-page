@@ -7,8 +7,12 @@ export function cn(...classes: ClassValue[]): string {
   return classes.filter(Boolean).join(" ");
 }
 
-export function toHash(id: SectionId): string {
+export function toAnchor(id: SectionId): string {
   return `#${id}`;
+}
+
+export function toHash(id: SectionId): string {
+  return `/#${id}`;
 }
 
 export function getPhoneHref(fallback: SectionId): string {
@@ -17,8 +21,12 @@ export function getPhoneHref(fallback: SectionId): string {
 }
 
 export function getFullAddress(): string {
-  const { street, ward, city, province } = COMPANY.address;
-  return [street, ward, city, province].join(", ");
+  const { street, ward, province } = COMPANY.address;
+  return `${street}, phường ${ward}, ${province}`;
+}
+
+export function getServicePath(slug: string): string {
+  return `/dich-vu/${slug}`;
 }
 
 export function formatDateVi(isoDate: string): string {

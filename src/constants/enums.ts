@@ -70,6 +70,27 @@ export enum ButtonSize {
   Lg = "lg",
 }
 
+export enum HeadingTag {
+  H1 = "h1",
+  H2 = "h2",
+}
+
+export enum ServicePageSlug {
+  ExcavatorRepair = "sua-may-dao-nha-trang",
+  DozerRollerRepair = "sua-may-ui-xe-lu-khanh-hoa",
+  Earthwork = "thi-cong-dao-dap-san-lap-khanh-hoa",
+}
+
+export enum Weekday {
+  Monday = "Monday",
+  Tuesday = "Tuesday",
+  Wednesday = "Wednesday",
+  Thursday = "Thursday",
+  Friday = "Friday",
+  Saturday = "Saturday",
+  Sunday = "Sunday",
+}
+
 export enum HeadingAlign {
   Start = "start",
   Center = "center",

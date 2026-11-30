@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import type { Region, SectionId, ServiceType } from "@/constants/enums";
+import type { ImageSlot, Region, SectionId, ServicePageSlug, ServiceType, Weekday } from "@/constants/enums";
 
 export interface ImageAsset {
   src: string;
@@ -65,6 +65,30 @@ export interface CompanyAddress {
   countryCode: string;
 }
 
+export interface GeoPoint {
+  latitude: number;
+  longitude: number;
+}
+
+export interface OpeningHours {
+  days: Weekday[];
+  opens: string;
+  closes: string;
+}
+
+export interface ServicePage {
+  slug: ServicePageSlug;
+  serviceType: ServiceType;
+  metaTitle: string;
+  metaDescription: string;
+  heading: string;
+  intro: string;
+  imageSlot: ImageSlot;
+  itemsTitle: string;
+  items: TextItem[];
+  faqs: FaqItem[];
+}
+
 export interface CompanyInfo {
   legalName: string;
   brandName: string;
@@ -76,4 +100,9 @@ export interface CompanyInfo {
   siteUrl: string;
   description: string;
   lastUpdated: string;
+  /** Tọa độ xưởng (Google Maps → giữ chuột tại xưởng → copy). Để undefined nếu chưa có. */
+  geo?: GeoPoint;
+  openingHours: OpeningHours[];
+  /** Link hồ sơ chính thức: Google Business Profile, Facebook, Zalo OA… */
+  sameAs: string[];
 }

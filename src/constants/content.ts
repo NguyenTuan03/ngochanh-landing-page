@@ -1,6 +1,6 @@
 import { COMPANY } from "@/constants/company";
-import { Region, SectionId, ServiceType } from "@/constants/enums";
-import { getEmailHref, getFullAddress } from "@/lib/utils";
+import { Region, SectionId, ServicePageSlug, ServiceType } from "@/constants/enums";
+import { getEmailHref, getFullAddress, getServicePath } from "@/lib/utils";
 import type {
   FaqItem,
   FooterColumn,
@@ -89,7 +89,7 @@ export const SERVICE_AREAS: string[] = REGION_OPTIONS.filter((option) => option.
 export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Ngọc Hạnh NT sửa chữa những loại máy nào?",
-    answer: "Máy đào, máy ủi, máy xúc, xe lu và xe tải công trình — tại xưởng ở Vĩnh Thái, Nha Trang hoặc sửa lưu động tận công trình.",
+    answer: `Máy đào, máy ủi, máy xúc, xe lu và xe tải công trình — tại xưởng ở ${getFullAddress()} hoặc sửa lưu động tận công trình.`,
   },
   {
     question: "Máy hỏng ở công trường thì có thợ đến tận nơi không?",
@@ -110,8 +110,15 @@ export const FAQ_ITEMS: FaqItem[] = [
 ];
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
-  { title: "Sửa chữa", lines: [{ label: "Máy đào, máy ủi" }, { label: "Xe lu, máy xúc" }, { label: "Sửa lưu động" }] },
-  { title: "Thi công", lines: [{ label: "Đào móng, san lấp" }, { label: "Phá dỡ, vận chuyển" }] },
+  {
+    title: "Dịch vụ",
+    lines: [
+      { label: "Sửa máy đào Nha Trang", href: getServicePath(ServicePageSlug.ExcavatorRepair) },
+      { label: "Sửa máy ủi, xe lu", href: getServicePath(ServicePageSlug.DozerRollerRepair) },
+      { label: "Thi công đào đắp, san lấp", href: getServicePath(ServicePageSlug.Earthwork) },
+    ],
+  },
+  { title: "Khu vực", lines: [{ label: "Nha Trang, Cam Ranh, Ninh Hòa" }, { label: "Diên Khánh, Cam Lâm, Vạn Ninh" }] },
   {
     title: "Liên hệ",
     lines: [

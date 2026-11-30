@@ -3,8 +3,8 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/TextLink";
 import { CONSTRUCTION_SERVICES } from "@/constants/content";
-import { SectionId } from "@/constants/enums";
-import { toHash } from "@/lib/utils";
+import { SectionId, ServicePageSlug } from "@/constants/enums";
+import { getServicePath, toHash } from "@/lib/utils";
 
 const HEADING_ID = "construction-heading";
 
@@ -13,7 +13,10 @@ export function Construction() {
     <Section id={SectionId.Construction} labelledBy={HEADING_ID}>
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <SectionHeading id={HEADING_ID} title="Thi công đào đắp bằng máy đào" />
-        <TextLink href={toHash(SectionId.Contact)}>Khảo sát miễn phí</TextLink>
+        <div className="flex flex-wrap gap-6">
+          <TextLink href={getServicePath(ServicePageSlug.Earthwork)}>Chi tiết thi công</TextLink>
+          <TextLink href={toHash(SectionId.Contact)}>Khảo sát miễn phí</TextLink>
+        </div>
       </div>
       <Accordion items={CONSTRUCTION_SERVICES} />
     </Section>

@@ -42,6 +42,11 @@ export enum FormStatus {
   Error = "error",
 }
 
+export enum AppEnv {
+  Production = "production",
+  Staging = "staging",
+}
+
 export enum DeliveryStatus {
   Sent = "sent",
   Skipped = "skipped",

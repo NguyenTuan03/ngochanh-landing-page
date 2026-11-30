@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { IS_INDEXABLE } from "@/constants/app-env";
 import { COMPANY } from "@/constants/company";
 import { ImageSlot, SectionId } from "@/constants/enums";
 import { IMAGE_ASSETS } from "@/constants/images";
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
     images: [{ url: IMAGE_ASSETS[ImageSlot.Hero].src, width: 2000, height: 1500, alt: IMAGE_ASSETS[ImageSlot.Hero].alt }],
   },
   twitter: { card: "summary_large_image" },
-  robots: { index: true, follow: true },
+  robots: { index: IS_INDEXABLE, follow: IS_INDEXABLE },
 };
 
 export const viewport: Viewport = {

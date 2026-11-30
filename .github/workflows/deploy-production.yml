@@ -1,0 +1,35 @@
+name: Deploy production
+
+# Push tag v* (vd: v1.0.0) → gọi webhook Amplify build branch main.
+# Webhook luôn build commit mới nhất của main, nên tag phải nằm đúng HEAD của main.
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Kiểm tra tag nằm trên HEAD của main
+        run: |
+          MAIN_SHA=$(git rev-parse origin/main)
+          TAG_SHA=$(git rev-parse "${GITHUB_REF}^{commit}")
+          if [ "$MAIN_SHA" != "$TAG_SHA" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} ($TAG_SHA) không phải HEAD của main ($MAIN_SHA). Merge vào main rồi tag lại."
+            exit 1
+          fi
+
+      - name: Gọi Amplify webhook
+        env:
+          WEBHOOK_URL: ${{ secrets.AMPLIFY_MAIN_WEBHOOK_URL }}
+        run: |
+          if [ -z "$WEBHOOK_URL" ]; then
+            echo "::error::Thiếu secret AMPLIFY_MAIN_WEBHOOK_URL"
+            exit 1
+          fi
+          curl -fsS -X POST -H "Content-Type: application/json" -d '{}' "$WEBHOOK_URL"

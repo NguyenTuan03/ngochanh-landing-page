@@ -10,7 +10,7 @@ frontend:
         - yarn lint
     build:
       commands:
-        - env | grep -e '^NEXT_PUBLIC_' >> .env.production || true
+        - env | grep -e '^NEXT_PUBLIC_' -e '^SES_' -e '^CONTACT_TO_EMAIL' >> .env.production || true
         - yarn build
   artifacts:
     baseDirectory: .next

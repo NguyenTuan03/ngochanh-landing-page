@@ -42,6 +42,11 @@ export enum FormStatus {
   Error = "error",
 }
 
+export enum DeliveryStatus {
+  Sent = "sent",
+  Skipped = "skipped",
+}
+
 export enum SectionTone {
   Light = "light",
   Stone = "stone",

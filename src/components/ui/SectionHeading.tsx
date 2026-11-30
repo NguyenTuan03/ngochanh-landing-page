@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { HeadingAlign } from "@/constants/enums";
+import { HeadingAlign, HeadingTag } from "@/constants/enums";
 import { cn } from "@/lib/utils";
 
 interface SectionHeadingProps {
@@ -7,6 +7,7 @@ interface SectionHeadingProps {
   title: ReactNode;
   description?: string;
   align?: HeadingAlign;
+  as?: HeadingTag;
   onDark?: boolean;
   display?: boolean;
   className?: string;
@@ -17,6 +18,7 @@ export function SectionHeading({
   title,
   description,
   align = HeadingAlign.Start,
+  as: Tag = HeadingTag.H2,
   onDark = false,
   display = false,
   className,
@@ -25,7 +27,7 @@ export function SectionHeading({
 
   return (
     <div className={cn(isCenter && "mx-auto max-w-[760px] text-center", className)}>
-      <h2
+      <Tag
         id={id}
         className={cn(
           display
@@ -34,7 +36,7 @@ export function SectionHeading({
         )}
       >
         {title}
-      </h2>
+      </Tag>
       {description && (
         <p className={cn("mt-4 leading-[1.7]", onDark ? "text-ink-soft" : "text-muted")}>{description}</p>
       )}

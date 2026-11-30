@@ -35,4 +35,4 @@
 - **Cỡ tối thiểu:** biểu tượng 16px (dùng bản `small`); logo ngang rộng 140px trên web, 35mm khi in.
 - **Nền:** nền trắng hoặc xám nhạt dùng bản màu; nền tối hoặc vàng đậm dùng bản `on-dark`; trên ảnh chỉ đặt vào vùng ảnh đều màu.
 - **Không được:** kéo méo; xoay; đổi màu ngoài bảng trên; thêm bóng hay viền; đổi font tên công ty; đặt chữ vàng trên nền trắng.
-- **Nhãn hiệu:** nên tra cứu nhãn hiệu tại Cục Sở hữu trí tuệ trước khi đăng ký hoặc in số lượng lớn.
+- **Nhãn hiệu:** nên tra cứu nhãn hiệu tại Cục Sở hữu trí tuệ trước khi đăng ký hoặc in số lượng lớn - xem kĩ

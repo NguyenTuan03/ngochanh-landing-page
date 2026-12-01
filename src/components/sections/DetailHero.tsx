@@ -43,7 +43,7 @@ export function DetailHero({ heading, intro, imageSlot }: DetailHeroProps) {
       <SiteImage
         slot={imageSlot}
         sizes="(min-width: 1024px) 45vw, 100vw"
-        priority
+        isLcp
         className="aspect-4/3 rounded lg:col-span-5 lg:col-start-8"
       />
     </Section>

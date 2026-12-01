@@ -12,7 +12,7 @@ export function Hero() {
   return (
     <section aria-labelledby={HEADING_ID} className="relative bg-ink text-white">
       <div className="absolute inset-0">
-        <SiteImage slot={ImageSlot.Hero} sizes="100vw" priority showPlaceholder={false} className="size-full" />
+        <SiteImage slot={ImageSlot.Hero} sizes="100vw" isLcp showPlaceholder={false} className="size-full" />
       </div>
       <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-ink/95 via-ink/75 to-ink/40" />
 

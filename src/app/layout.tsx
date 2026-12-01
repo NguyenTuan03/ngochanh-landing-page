@@ -1,19 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { ZaloButton } from "@/components/ui/ZaloButton";
 import { IS_INDEXABLE } from "@/constants/app-env";
 import { COMPANY } from "@/constants/company";
 import { ImageSlot, SectionId } from "@/constants/enums";
 import { IMAGE_ASSETS } from "@/constants/images";
 import { toAnchor } from "@/lib/utils";
-import "@fontsource/barlow-condensed/600.css";
-import "@fontsource/barlow-condensed/700.css";
-import "@fontsource/barlow-condensed/800.css";
-import "@fontsource/be-vietnam-pro/400.css";
-import "@fontsource/be-vietnam-pro/500.css";
-import "@fontsource/be-vietnam-pro/600.css";
-import "@fontsource/be-vietnam-pro/700.css";
+import { fontDisplay, fontSans } from "./fonts";
 import "./globals.css";
-import { ZaloButton } from "@/components/ui/ZaloButton";
 
 const TITLE = `${COMPANY.brandName} – Sửa chữa máy công trình & thi công máy đào tại Nha Trang, Khánh Hòa`;
 
@@ -30,7 +24,7 @@ export const metadata: Metadata = {
     siteName: COMPANY.legalName,
     title: TITLE,
     description: COMPANY.description,
-    images: [{ url: IMAGE_ASSETS[ImageSlot.Hero].src, width: 2000, height: 1500, alt: IMAGE_ASSETS[ImageSlot.Hero].alt }],
+    images: [{ url: IMAGE_ASSETS[ImageSlot.Hero].src, width: 1920, height: 1440, alt: IMAGE_ASSETS[ImageSlot.Hero].alt }],
   },
   twitter: { card: "summary_large_image" },
   robots: { index: IS_INDEXABLE, follow: IS_INDEXABLE },
@@ -46,7 +40,7 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: Readonly<RootLayoutProps>) {
   return (
-    <html lang="vi" className="antialiased">
+    <html lang="vi" className={`${fontSans.variable} ${fontDisplay.variable} antialiased`}>
       <body>
         <a
           href={toAnchor(SectionId.Main)}

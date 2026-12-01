@@ -106,3 +106,14 @@ export enum ImageSlot {
   Repair = "repair",
   Contact = "contact",
 }
+
+export enum KeyboardKey {
+  ArrowDown = "ArrowDown",
+  ArrowUp = "ArrowUp",
+  Home = "Home",
+  End = "End",
+  Enter = "Enter",
+  Space = " ",
+  Escape = "Escape",
+  Tab = "Tab",
+}

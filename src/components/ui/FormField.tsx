@@ -1,4 +1,5 @@
-import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
+import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "react";
+import { SelectMenu } from "@/components/ui/SelectMenu";
 import type { ContactField } from "@/constants/enums";
 import { cn } from "@/lib/utils";
 import type { SelectOption } from "@/types/content";
@@ -65,21 +66,28 @@ export function TextAreaField({ name, label, error, required, className, ...text
   );
 }
 
-type SelectFieldProps<TValue extends string> = BaseFieldProps &
-  Omit<SelectHTMLAttributes<HTMLSelectElement>, "name" | "className"> & { options: SelectOption<TValue>[]; placeholder: string };
+type SelectFieldProps<TValue extends string> = BaseFieldProps & {
+  options: SelectOption<TValue>[];
+  placeholder: string;
+  required?: boolean;
+  defaultValue?: string;
+};
 
-export function SelectField<TValue extends string>({ name, label, error, required, className, options, placeholder, ...selectProps }: SelectFieldProps<TValue>) {
+export function SelectField<TValue extends string>({ name, label, error, required, className, options, placeholder, defaultValue }: SelectFieldProps<TValue>) {
   return (
     <FieldShell name={name} label={label} error={error} required={required} className={className}>
       {(describedBy) => (
-        <select id={name} name={name} aria-invalid={Boolean(error)} aria-describedby={describedBy} required={required} className={CONTROL_CLASS} {...selectProps}>
-          <option value="">{placeholder}</option>
-          {options.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
+        <SelectMenu
+          id={name}
+          name={name}
+          options={options}
+          placeholder={placeholder}
+          defaultValue={defaultValue}
+          invalid={Boolean(error)}
+          describedBy={describedBy}
+          required={required}
+          className={CONTROL_CLASS}
+        />
       )}
     </FieldShell>
   );

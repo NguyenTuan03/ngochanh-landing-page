@@ -21,6 +21,7 @@ interface SelectMenuProps<TValue extends string> {
   describedBy?: string;
   required?: boolean;
   className: string;
+  onValueChange?: (value: string) => void;
 }
 
 // Dropdown tự vẽ (thay <select> mặc định). Giá trị gửi form qua input ẩn cùng name.
@@ -34,6 +35,7 @@ export function SelectMenu<TValue extends string>({
   describedBy,
   required,
   className,
+  onValueChange,
 }: SelectMenuProps<TValue>) {
   const listId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -77,6 +79,7 @@ export function SelectMenu<TValue extends string>({
     const option = options[index];
     if (!option) return;
     setValue(option.value);
+    onValueChange?.(option.value);
     closeMenu();
   }
 

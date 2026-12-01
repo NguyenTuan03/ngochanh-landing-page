@@ -4,9 +4,10 @@ import type { ContactErrors, ContactRequest, ContactValues } from "@/types/conta
 export const NAME_MAX_LENGTH = 80;
 export const PHONE_MAX_LENGTH = 16;
 export const MESSAGE_MAX_LENGTH = 1000;
+export const REGION_OTHER_MAX_LENGTH = 80;
 export const MIN_FILL_TIME_MS = 3000;
 const VN_PHONE_PATTERN = /^(\+84|84|0)\d{9,10}$/;
-const TEXT_FIELDS: ContactField[] = [ContactField.Name, ContactField.Phone, ContactField.Service, ContactField.Region, ContactField.Message];
+const TEXT_FIELDS: ContactField[] = [ContactField.Name, ContactField.Phone, ContactField.Service, ContactField.Region, ContactField.RegionOther, ContactField.Message];
 
 const SERVICE_VALUES = new Set<string>(Object.values(ServiceType));
 const REGION_VALUES = new Set<string>(Object.values(Region));
@@ -37,6 +38,12 @@ function isRegion(value: string): value is Region {
   return REGION_VALUES.has(value);
 }
 
+function validateRegionOther(region: string, regionOther: string): string | undefined {
+  if (region !== Region.Other) return undefined;
+  if (regionOther && regionOther.length <= REGION_OTHER_MAX_LENGTH) return undefined;
+  return `Vui lòng nhập khu vực (tối đa ${REGION_OTHER_MAX_LENGTH} ký tự).`;
+}
+
 function normalizePhone(phone: string): string {
   return phone.replace(/[\s.-]/g, "");
 }
@@ -50,7 +57,7 @@ function validateText(name: string, phone: string, message: string): ContactErro
 }
 
 export function parseContactForm(formData: FormData): ParseResult {
-  const { name = "", phone = "", service = "", region = "", message = "" } = readValues(formData);
+  const { name = "", phone = "", service = "", region = "", regionOther = "", message = "" } = readValues(formData);
   const normalizedPhone = normalizePhone(phone);
   const errors = validateText(name, normalizedPhone, message);
   const validService = isServiceType(service);
@@ -58,7 +65,9 @@ export function parseContactForm(formData: FormData): ParseResult {
 
   if (!validService) errors[ContactField.Service] = "Vui lòng chọn dịch vụ.";
   if (!validRegion) errors[ContactField.Region] = "Vui lòng chọn khu vực.";
+  const regionOtherError = validateRegionOther(region, regionOther);
+  if (regionOtherError) errors[ContactField.RegionOther] = regionOtherError;
   if (!validService || !validRegion || Object.keys(errors).length > 0) return { ok: false, errors };
 
-  return { ok: true, data: { name, phone: normalizedPhone, service, region, message } };
+  return { ok: true, data: { name, phone: normalizedPhone, service, region, regionOther: region === Region.Other ? regionOther : "", message } };
 }

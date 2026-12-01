@@ -5,6 +5,8 @@ export interface ContactRequest {
   [ContactField.Phone]: string;
   [ContactField.Service]: ServiceType;
   [ContactField.Region]: Region;
+  /** Chỉ có giá trị khi region = Region.Other. */
+  [ContactField.RegionOther]: string;
   [ContactField.Message]: string;
 }
 

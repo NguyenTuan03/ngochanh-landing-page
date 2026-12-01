@@ -1,11 +1,11 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { submitContact } from "@/app/actions/contact";
 import { SelectField, TextAreaField, TextField } from "@/components/ui/FormField";
 import { REGION_OPTIONS, SERVICE_OPTIONS } from "@/constants/content";
-import { ContactField, FormStatus } from "@/constants/enums";
-import { MESSAGE_MAX_LENGTH, NAME_MAX_LENGTH, PHONE_MAX_LENGTH } from "@/lib/contact-validation";
+import { ContactField, FormStatus, Region } from "@/constants/enums";
+import { MESSAGE_MAX_LENGTH, NAME_MAX_LENGTH, PHONE_MAX_LENGTH, REGION_OTHER_MAX_LENGTH } from "@/lib/contact-validation";
 import { cn } from "@/lib/utils";
 import type { ContactState } from "@/types/contact";
 
@@ -16,6 +16,7 @@ export function ContactForm() {
   const startedAtRef = useRef<HTMLInputElement>(null);
   const statusRef = useRef<HTMLParagraphElement>(null);
   const { errors, values } = state;
+  const [region, setRegion] = useState<string>(values[ContactField.Region] ?? "");
 
   useEffect(() => {
     if (startedAtRef.current) startedAtRef.current.value = String(Date.now());
@@ -37,7 +38,10 @@ export function ContactForm() {
       <TextField name={ContactField.Name} label="Họ tên" placeholder="Nguyễn Văn A" autoComplete="name" required maxLength={NAME_MAX_LENGTH} defaultValue={values[ContactField.Name]} error={errors[ContactField.Name]} />
       <TextField name={ContactField.Phone} label="Số điện thoại / Zalo" placeholder="09xx xxx xxx" type="tel" inputMode="tel" autoComplete="tel" required maxLength={PHONE_MAX_LENGTH} defaultValue={values[ContactField.Phone]} error={errors[ContactField.Phone]} />
       <SelectField name={ContactField.Service} label="Dịch vụ" placeholder="Chọn dịch vụ" options={SERVICE_OPTIONS} required defaultValue={values[ContactField.Service] ?? ""} error={errors[ContactField.Service]} />
-      <SelectField name={ContactField.Region} label="Khu vực" placeholder="Chọn khu vực" options={REGION_OPTIONS} required defaultValue={values[ContactField.Region] ?? ""} error={errors[ContactField.Region]} />
+      <SelectField name={ContactField.Region} label="Khu vực" placeholder="Chọn khu vực" options={REGION_OPTIONS} required defaultValue={values[ContactField.Region] ?? ""} error={errors[ContactField.Region]} onValueChange={setRegion} />
+      {region === Region.Other && (
+        <TextField name={ContactField.RegionOther} label="Khu vực của bạn" placeholder="Ví dụ: Tuy Hòa, Phú Yên" required maxLength={REGION_OTHER_MAX_LENGTH} defaultValue={values[ContactField.RegionOther]} error={errors[ContactField.RegionOther]} className="sm:col-span-2" />
+      )}
       <TextAreaField
         name={ContactField.Message}
         label="Mô tả công việc"

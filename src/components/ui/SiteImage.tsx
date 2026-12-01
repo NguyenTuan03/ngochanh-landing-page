@@ -11,7 +11,8 @@ interface SiteImageProps {
   slot: ImageSlot;
   className?: string;
   sizes: string;
-  priority?: boolean;
+  /** Ảnh LCP (hero): preload + fetchpriority=high, không lazy-load. */
+  isLcp?: boolean;
   onDark?: boolean;
   showPlaceholder?: boolean;
 }
@@ -21,7 +22,7 @@ function hasPublicFile(src: string): boolean {
 }
 
 // className phải đặt kích thước (aspect-* / min-h-* / absolute inset-0) vì ảnh dùng `fill`.
-export function SiteImage({ slot, className, sizes, priority = false, onDark = false, showPlaceholder = true }: SiteImageProps) {
+export function SiteImage({ slot, className, sizes, isLcp = false, onDark = false, showPlaceholder = true }: SiteImageProps) {
   const asset = IMAGE_ASSETS[slot];
 
   if (!hasPublicFile(asset.src)) {
@@ -31,7 +32,15 @@ export function SiteImage({ slot, className, sizes, priority = false, onDark = f
 
   return (
     <div className={cn("relative overflow-hidden", className)}>
-      <Image src={asset.src} alt={asset.alt} fill sizes={sizes} priority={priority} className="object-cover" />
+      <Image
+        src={asset.src}
+        alt={asset.alt}
+        fill
+        sizes={sizes}
+        preload={isLcp}
+        fetchPriority={isLcp ? "high" : "auto"}
+        className="object-cover"
+      />
     </div>
   );
 }

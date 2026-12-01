@@ -228,8 +228,10 @@ def main():
                 d.append(f"{i['name']}: aria-describedby={i['ids']} resolves {i['found']} / text={i['text']!r}")
         form.locator('[name="name"]').fill("Nguyễn Văn A")
         form.locator('[name="phone"]').fill("0905 123 456")
-        form.locator('[name="service"]').select_option("sua-chua")
-        form.locator('[name="region"]').select_option("nha-trang")
+        form.locator("button#service").click()
+        form.locator('[role="option"]').first.click()
+        form.locator("button#region").click()
+        form.locator('[role="option"]').first.click()
         page.wait_for_timeout(3200)  # vượt ngưỡng chống bot MIN_FILL_TIME_MS
         form.locator('button[type="submit"]').click()
         try:

@@ -28,8 +28,10 @@ function buildLlmsText(): string {
     `# ${COMPANY.legalName}`,
     `> ${COMPANY.description} Hoạt động từ năm ${COMPANY.foundedYear}.`,
     [
-      `- Địa chỉ: ${getFullAddress()}, Việt Nam`,
+      `- Mã số thuế: ${COMPANY.taxId}`,
+      `- Địa chỉ: ${getFullAddress()}, Việt Nam (địa chỉ cũ: ${COMPANY.legacyAddressText})`,
       `- Điện thoại: ${COMPANY.phoneDisplay}`,
+      `- Zalo: ${COMPANY.zaloDisplay}`,
       `- Email: ${COMPANY.email}`,
       `- Khu vực phục vụ: ${SERVICE_AREAS.join(", ")}`,
       `- Cập nhật: ${COMPANY.lastUpdated}`,

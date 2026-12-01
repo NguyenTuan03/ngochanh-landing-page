@@ -21,6 +21,8 @@
   /* Biến --font-* do next/font gắn trên <html> (src/app/fonts.ts). */
   --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
   --font-sans: var(--font-be-vietnam-pro), system-ui, sans-serif;
+
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 html {
@@ -38,6 +40,42 @@ body {
   outline: 2px solid var(--color-ink);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px var(--color-accent);
+}
+
+/* Điểm nhấn duy nhất: hàng dịch vụ trượt lên khi cuộn tới (CSS scroll-driven, không JS).
+   Trình duyệt chưa hỗ trợ → hiện bình thường. Không dùng cho hero (giữ LCP). */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal-on-scroll {
+      animation: reveal-up linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+
+  /* FAQ mở/đóng mượt (Chrome 131+), trình duyệt khác mở tức thì như cũ. */
+  :root {
+    interpolate-size: allow-keywords;
+  }
+
+  details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 250ms var(--ease-out-quint),
+      content-visibility 250ms allow-discrete;
+  }
+
+  details[open]::details-content {
+    block-size: auto;
+  }
 }
 
 details > summary {

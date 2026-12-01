@@ -3,6 +3,8 @@ import type { CompanyInfo } from "@/types/content";
 
 const DEFAULT_SITE_URL = "http://localhost:3000";
 
+const MAPS_PROFILE_URL = "https://g.page/r/CeB1XMdzGh59EBM";
+
 export const COMPANY: CompanyInfo = {
   legalName: "Công ty TNHH Ngọc Hạnh NT",
   brandName: "Ngọc Hạnh NT",
@@ -30,6 +32,9 @@ export const COMPANY: CompanyInfo = {
       closes: "17:30",
     },
   ],
+  mapsProfileUrl: MAPS_PROFILE_URL,
   // TODO: thêm Fanpage / Zalo OA khi có.
-  sameAs: ["https://g.page/r/CeB1XMdzGh59EBM", "https://www.facebook.com/okieuhanh"],
+  sameAs: [MAPS_PROFILE_URL, "https://www.facebook.com/okieuhanh"],
 };
+
+export const OPENING_HOURS_TEXT = "Thứ 2 – Thứ 7, 8:00–17:30";

@@ -25,6 +25,19 @@ export function getFullAddress(): string {
   return `${street}, phường ${ward}, ${province}`;
 }
 
+function getMapsQuery(): string {
+  if (COMPANY.geo) return `${COMPANY.geo.latitude},${COMPANY.geo.longitude}`;
+  return `${getFullAddress()}, Việt Nam`;
+}
+
+export function getMapEmbedUrl(): string {
+  return `https://www.google.com/maps?q=${encodeURIComponent(getMapsQuery())}&z=16&hl=vi&output=embed`;
+}
+
+export function getDirectionsUrl(): string {
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(getMapsQuery())}`;
+}
+
 export function getServicePath(slug: string): string {
   return `/dich-vu/${slug}`;
 }

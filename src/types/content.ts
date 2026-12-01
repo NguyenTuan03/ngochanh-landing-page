@@ -126,6 +126,8 @@ export interface CompanyInfo {
   /** Tọa độ xưởng (Google Maps → giữ chuột tại xưởng → copy). Để undefined nếu chưa có. */
   geo?: GeoPoint;
   openingHours: OpeningHours[];
+  /** Link hồ sơ Google Business Profile (Google Maps). */
+  mapsProfileUrl?: string;
   /** Link hồ sơ chính thức: Google Business Profile, Facebook, Zalo OA… */
   sameAs: string[];
 }

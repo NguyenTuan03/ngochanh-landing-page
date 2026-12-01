@@ -53,7 +53,7 @@ function buildBusiness(): JsonLdNode {
 
   const { latitude, longitude } = COMPANY.geo;
   business.geo = { "@type": "GeoCoordinates", latitude, longitude };
-  business.hasMap = `https://www.google.com/maps?q=${latitude},${longitude}`;
+  business.hasMap = COMPANY.mapsProfileUrl ?? `https://www.google.com/maps?q=${latitude},${longitude}`;
   return business;
 }
 

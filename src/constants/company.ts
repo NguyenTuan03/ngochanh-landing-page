@@ -19,6 +19,8 @@ export const COMPANY: CompanyInfo = {
   },
   phoneDisplay: "0905 269 595",
   phoneTel: "+84905269595",
+  zaloPhone: "0905269595",
+  zaloDisplay: "0905 269 595",
   email: "dntnngockhanh@yahoo.com.vn",
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? DEFAULT_SITE_URL).replace(/\/$/, ""),
   description:

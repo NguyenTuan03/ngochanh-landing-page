@@ -35,7 +35,7 @@ export function Footer() {
           </div>
         ))}
       </Container>
-      <Container className="border-t border-ink-line py-5 text-[13px]">
+      <Container className="border-t border-ink-line pt-5 pb-24 text-[13px] sm:pb-5">
         © {COMPANY.lastUpdated.slice(0, 4)} {COMPANY.legalName}
       </Container>
     </footer>

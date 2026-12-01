@@ -38,7 +38,7 @@ export function ButtonLink({
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-md font-semibold whitespace-nowrap no-underline transition-colors",
+        "inline-flex items-center justify-center gap-2 rounded-md font-semibold whitespace-nowrap no-underline transition-[color,background-color,border-color,transform] duration-150 ease-out active:scale-[0.97]",
         VARIANT_CLASS[variant],
         SIZE_CLASS[size],
         className,

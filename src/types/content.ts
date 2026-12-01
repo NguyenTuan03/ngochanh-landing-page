@@ -119,6 +119,9 @@ export interface CompanyInfo {
   address: CompanyAddress;
   phoneDisplay: string;
   phoneTel: string;
+  /** Số Zalo (dạng 0905…), dùng cho link zalo.me. */
+  zaloPhone: string;
+  zaloDisplay: string;
   email: string;
   siteUrl: string;
   description: string;

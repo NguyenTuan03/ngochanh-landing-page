@@ -38,6 +38,10 @@ export function getDirectionsUrl(): string {
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(getMapsQuery())}`;
 }
 
+export function getZaloUrl(): string {
+  return `https://zalo.me/${COMPANY.zaloPhone}`;
+}
+
 export function getServicePath(slug: string): string {
   return `/dich-vu/${slug}`;
 }

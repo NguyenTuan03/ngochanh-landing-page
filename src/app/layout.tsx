@@ -13,6 +13,7 @@ import "@fontsource/be-vietnam-pro/500.css";
 import "@fontsource/be-vietnam-pro/600.css";
 import "@fontsource/be-vietnam-pro/700.css";
 import "./globals.css";
+import { ZaloButton } from "@/components/ui/ZaloButton";
 
 const TITLE = `${COMPANY.brandName} – Sửa chữa máy công trình & thi công máy đào tại Nha Trang, Khánh Hòa`;
 
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: Readonly<RootLayoutProps>) {
           Bỏ qua đến nội dung chính
         </a>
         {children}
+        <ZaloButton />
       </body>
     </html>
   );

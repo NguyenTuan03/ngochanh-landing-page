@@ -7,6 +7,8 @@ import { SectionId } from "@/constants/enums";
 const HEADING_ID = "projects-heading";
 
 export function Projects() {
+  if (PROJECTS.length === 0) return null;
+
   return (
     <Section id={SectionId.Projects} labelledBy={HEADING_ID}>
       <SectionHeading id={HEADING_ID} title="Công trình gần đây" className="mb-8" />

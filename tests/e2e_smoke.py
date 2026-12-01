@@ -11,7 +11,8 @@ from playwright.sync_api import sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:3100"
 CHROME = "/usr/bin/google-chrome"
-NAV_IDS = ["sua-chua", "thi-cong", "du-an", "gioi-thieu", "lien-he"]
+# "du-an" chỉ hiện khi PROJECTS có dữ liệu thật — broken-anchor check bên dưới vẫn bắt lỗi nếu link có mà section thiếu.
+NAV_IDS = ["sua-chua", "thi-cong", "gioi-thieu", "lien-he"]
 
 results = []  # (name, ok, details)
 

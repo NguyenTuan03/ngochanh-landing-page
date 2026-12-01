@@ -13,13 +13,19 @@ import type {
   TextItem,
 } from "@/types/content";
 
-export const NAV_ITEMS: NavItem[] = [
+// Chỉ điền công trình THẬT (tên + khu vực + ảnh). Mảng rỗng → ẩn mục "Công trình" và link "Dự án".
+// Ví dụ: { title: "San lấp mặt bằng khu dân cư", location: "Cam Lâm" }
+export const PROJECTS: ProjectItem[] = [];
+
+const ALL_NAV_ITEMS: NavItem[] = [
   { id: SectionId.Repair, label: "Sửa chữa" },
   { id: SectionId.Construction, label: "Thi công" },
   { id: SectionId.Projects, label: "Dự án" },
   { id: SectionId.About, label: "Giới thiệu" },
   { id: SectionId.Contact, label: "Liên hệ" },
 ];
+
+export const NAV_ITEMS: NavItem[] = ALL_NAV_ITEMS.filter((item) => item.id !== SectionId.Projects || PROJECTS.length > 0);
 
 export const HERO_STATS: string[] = [
   `Thành lập ${COMPANY.foundedYear}`,
@@ -55,11 +61,6 @@ export const CLIENT_GROUPS: TextItem[] = [
 ];
 
 // TODO: thay bằng công trình thật + ảnh thật.
-export const PROJECTS: ProjectItem[] = [
-  { title: "[Tên công trình]", location: "Nha Trang" },
-  { title: "[Tên công trình]", location: "Cam Lâm" },
-  { title: "[Tên công trình]", location: "Diên Khánh" },
-];
 
 // Chỉ điền nhận xét THẬT của khách hàng — không tự viết.
 export const TESTIMONIALS: TestimonialItem[] = [

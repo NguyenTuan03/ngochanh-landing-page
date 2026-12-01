@@ -26,6 +26,7 @@ export interface TextItem {
 export interface ProjectItem {
   title: string;
   location: string;
+  imageSlot: ImageSlot;
 }
 
 export interface TestimonialItem {

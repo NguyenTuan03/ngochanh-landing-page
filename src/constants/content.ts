@@ -1,6 +1,6 @@
 import { AREA_LINKS } from "@/constants/area-pages";
 import { COMPANY } from "@/constants/company";
-import { Region, SectionId, ServicePageSlug, ServiceType } from "@/constants/enums";
+import { ImageSlot, Region, SectionId, ServicePageSlug, ServiceType } from "@/constants/enums";
 import { getEmailHref, getFullAddress, getServicePath } from "@/lib/utils";
 import type {
   FaqItem,
@@ -13,9 +13,14 @@ import type {
   TextItem,
 } from "@/types/content";
 
-// Chỉ điền công trình THẬT (tên + khu vực + ảnh). Mảng rỗng → ẩn mục "Công trình" và link "Dự án".
-// Ví dụ: { title: "San lấp mặt bằng khu dân cư", location: "Cam Lâm" }
-export const PROJECTS: ProjectItem[] = [];
+// Chỉ điền công trình THẬT. Ảnh: public/images/project-{1,2,3}.jpg (xem IMAGE_ASSETS).
+// Mảng rỗng → ẩn mục "Công trình" và link "Dự án".
+// TODO: thay "[Tên công trình]" bằng tên thật trước khi merge vào staging.
+export const PROJECTS: ProjectItem[] = [
+  { title: "[Tên công trình]", location: "Nha Trang", imageSlot: ImageSlot.Project1 },
+  { title: "[Tên công trình]", location: "Cam Lâm", imageSlot: ImageSlot.Project2 },
+  { title: "[Tên công trình]", location: "Diên Khánh", imageSlot: ImageSlot.Project3 },
+];
 
 const ALL_NAV_ITEMS: NavItem[] = [
   { id: SectionId.Repair, label: "Sửa chữa" },

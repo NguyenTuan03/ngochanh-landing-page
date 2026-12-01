@@ -115,6 +115,10 @@ export interface AreaPage {
 export interface CompanyInfo {
   legalName: string;
   brandName: string;
+  /** Mã số thuế (MST) — khớp hồ sơ đăng ký kinh doanh. */
+  taxId: string;
+  /** Địa chỉ theo đơn vị hành chính cũ (trước 01/07/2025), để khớp hồ sơ thuế cũ. */
+  legacyAddressText: string;
   foundedYear: number;
   address: CompanyAddress;
   phoneDisplay: string;

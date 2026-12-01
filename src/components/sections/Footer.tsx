@@ -36,7 +36,7 @@ export function Footer() {
         ))}
       </Container>
       <Container className="border-t border-ink-line pt-5 pb-24 text-[13px] sm:pb-5">
-        © {COMPANY.lastUpdated.slice(0, 4)} {COMPANY.legalName}
+        © {COMPANY.lastUpdated.slice(0, 4)} {COMPANY.legalName} · MST {COMPANY.taxId}
       </Container>
     </footer>
   );

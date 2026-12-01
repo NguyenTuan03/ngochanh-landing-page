@@ -18,6 +18,8 @@ function buildBusiness(): JsonLdNode {
     "@id": `${COMPANY.siteUrl}/#business`,
     name: COMPANY.legalName,
     alternateName: COMPANY.brandName,
+    legalName: COMPANY.legalName,
+    taxID: COMPANY.taxId,
     description: COMPANY.description,
     url: COMPANY.siteUrl,
     logo: `${COMPANY.siteUrl}/apple-icon.png`,

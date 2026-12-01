@@ -8,6 +8,8 @@ const MAPS_PROFILE_URL = "https://g.page/r/CeB1XMdzGh59EBM";
 export const COMPANY: CompanyInfo = {
   legalName: "Công ty TNHH Ngọc Hạnh NT",
   brandName: "Ngọc Hạnh NT",
+  taxId: "4201580076",
+  legacyAddressText: "Số 75 đường Phong Châu, thôn Vĩnh Xuân, xã Vĩnh Thái, TP. Nha Trang, tỉnh Khánh Hòa",
   foundedYear: 2013,
   address: {
     street: "75 Phong Châu",

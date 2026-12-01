@@ -2,12 +2,13 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { DetailHero } from "@/components/sections/DetailHero";
 import { Accordion } from "@/components/ui/Accordion";
 import { LinkList } from "@/components/ui/LinkList";
+import { LocationMap } from "@/components/ui/LocationMap";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ServiceRows } from "@/components/ui/ServiceRows";
 import { AREA_LINKS } from "@/constants/area-pages";
-import { COMPANY } from "@/constants/company";
-import { SectionTone } from "@/constants/enums";
+import { COMPANY, OPENING_HOURS_TEXT } from "@/constants/company";
+import { Region, SectionTone } from "@/constants/enums";
 import { SERVICE_LINKS } from "@/constants/service-pages";
 import { getAreaPath } from "@/lib/utils";
 import type { AreaPage, LinkItem, TextItem } from "@/types/content";
@@ -25,7 +26,7 @@ interface AreaDetailProps {
 function buildVisitFacts(page: AreaPage): TextItem[] {
   const facts: TextItem[] = [
     { title: "Phí đi lại", description: `Không tính phí di chuyển đến ${page.name}.` },
-    { title: "Giờ làm việc", description: "Thứ 2 – Thứ 7, 8:00–17:30. Máy hư gấp thì gọi để hẹn lịch." },
+    { title: "Giờ làm việc", description: `${OPENING_HOURS_TEXT}. Máy hư gấp thì gọi để hẹn lịch.` },
   ];
   if (page.distanceKm > 0) {
     facts.unshift({ title: "Khoảng cách", description: `Khoảng ${page.distanceKm} km từ xưởng ở phường ${COMPANY.address.ward}.` });
@@ -49,7 +50,10 @@ export function AreaDetail({ page }: AreaDetailProps) {
 
       <Section labelledBy={VISIT_HEADING_ID} tone={SectionTone.Stone} className="grid gap-10 lg:grid-cols-[1fr_2fr]">
         <SectionHeading id={VISIT_HEADING_ID} title={`Thợ đến ${page.name}`} />
-        <ServiceRows items={buildVisitFacts(page)} />
+        <div>
+          <ServiceRows items={buildVisitFacts(page)} />
+          {page.region === Region.NhaTrang && <LocationMap className="mt-10" />}
+        </div>
       </Section>
 
       <Section labelledBy={FAQ_HEADING_ID} className="grid gap-10 lg:grid-cols-[1fr_2fr]">

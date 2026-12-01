@@ -20,6 +20,8 @@ interface ButtonLinkProps {
   variant?: ButtonVariant;
   size?: ButtonSize;
   className?: string;
+  /** Mở tab mới (link ngoài như Google Maps). */
+  external?: boolean;
 }
 
 export function ButtonLink({
@@ -28,10 +30,13 @@ export function ButtonLink({
   variant = ButtonVariant.Primary,
   size = ButtonSize.Md,
   className,
+  external = false,
 }: ButtonLinkProps) {
   return (
     <a
       href={href}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
       className={cn(
         "inline-flex items-center justify-center gap-2 rounded-md font-semibold whitespace-nowrap no-underline transition-colors",
         VARIANT_CLASS[variant],

@@ -1,4 +1,4 @@
-import { COMPANY } from "@/constants/company";
+import { COMPANY, OPENING_HOURS_TEXT } from "@/constants/company";
 import { ImageSlot, Region } from "@/constants/enums";
 import { getAreaPath } from "@/lib/utils";
 import type { AreaPage, FaqItem, LinkItem } from "@/types/content";
@@ -37,7 +37,7 @@ export const AREA_PAGES: AreaPage[] = [
     faqs: [
       {
         question: "Xưởng ở đâu trong Nha Trang?",
-        answer: `${COMPANY.address.street}, phường ${COMPANY.address.ward}, ${COMPANY.address.province}. Mở cửa thứ 2 đến thứ 7, 8:00–17:30.`,
+        answer: `${COMPANY.address.street}, phường ${COMPANY.address.ward}, ${COMPANY.address.province}. Mở cửa ${OPENING_HOURS_TEXT}.`,
       },
       {
         question: "Nhà trong hẻm nhỏ có đào móng bằng máy được không?",

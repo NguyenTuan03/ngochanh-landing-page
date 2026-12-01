@@ -33,6 +33,7 @@ export enum ContactField {
   Phone = "phone",
   Service = "service",
   Region = "region",
+  RegionOther = "regionOther",
   Message = "message",
   Honeypot = "website",
   StartedAt = "startedAt",

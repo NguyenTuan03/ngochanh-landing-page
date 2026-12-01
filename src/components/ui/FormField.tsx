@@ -71,9 +71,10 @@ type SelectFieldProps<TValue extends string> = BaseFieldProps & {
   placeholder: string;
   required?: boolean;
   defaultValue?: string;
+  onValueChange?: (value: string) => void;
 };
 
-export function SelectField<TValue extends string>({ name, label, error, required, className, options, placeholder, defaultValue }: SelectFieldProps<TValue>) {
+export function SelectField<TValue extends string>({ name, label, error, required, className, options, placeholder, defaultValue, onValueChange }: SelectFieldProps<TValue>) {
   return (
     <FieldShell name={name} label={label} error={error} required={required} className={className}>
       {(describedBy) => (
@@ -87,6 +88,7 @@ export function SelectField<TValue extends string>({ name, label, error, require
           describedBy={describedBy}
           required={required}
           className={CONTROL_CLASS}
+          onValueChange={onValueChange}
         />
       )}
     </FieldShell>

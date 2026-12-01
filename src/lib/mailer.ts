@@ -43,7 +43,8 @@ function toSingleLine(value: string): string {
 
 export function buildContactEmail(request: ContactRequest): ContactEmail {
   const service = findLabel(SERVICE_OPTIONS, request.service);
-  const region = findLabel(REGION_OPTIONS, request.region);
+  const regionLabel = findLabel(REGION_OPTIONS, request.region);
+  const region = request.regionOther ? `${regionLabel}: ${toSingleLine(request.regionOther)}` : regionLabel;
 
   return {
     subject: toSingleLine(`[Website] ${service} – ${request.name} – ${request.phone}`),

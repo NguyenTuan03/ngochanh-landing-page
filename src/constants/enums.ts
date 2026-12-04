@@ -106,6 +106,9 @@ export enum ImageSlot {
   AboutSite = "about-site",
   Repair = "repair",
   Contact = "contact",
+  Project1 = "project-1",
+  Project2 = "project-2",
+  Project3 = "project-3",
 }
 
 export enum KeyboardKey {

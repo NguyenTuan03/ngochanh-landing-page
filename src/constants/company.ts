@@ -26,7 +26,7 @@ export const COMPANY: CompanyInfo = {
   email: "dntnngockhanh@yahoo.com.vn",
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? DEFAULT_SITE_URL).replace(/\/$/, ""),
   description:
-    "Sửa chữa máy đào, máy ủi, xe lu và thi công đào đắp, san lấp mặt bằng tại Nha Trang và toàn tỉnh Khánh Hòa.",
+    "Sửa chữa và thi công máy đào, san lấp mặt bằng tại Nha Trang, tỉnh Khánh Hòa.",
   lastUpdated: "2026-11-30",
   geo: { latitude: 12.232774, longitude: 109.16916 },
   openingHours: [

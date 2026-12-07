@@ -47,7 +47,7 @@ export function ServiceDetail({ page }: ServiceDetailProps) {
           <SectionHeading
             id={AREAS_HEADING_ID}
             title="Khu vực phục vụ"
-            description={`Xưởng tại ${getFullAddress()}. Thợ đến tận nơi trong toàn tỉnh, không tính phí di chuyển.`}
+            description={`Xưởng tại ${getFullAddress()}. Thợ đến tận nơi ở các khu vực phục vụ, không tính phí di chuyển.`}
             className="mb-6"
           />
           <LinkList items={AREA_LINKS} className="grid sm:grid-cols-2 sm:gap-x-6" />

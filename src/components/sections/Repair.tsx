@@ -17,7 +17,7 @@ export function Repair() {
         <div className="lg:col-span-5">
           <SectionHeading
             id={HEADING_ID}
-            title="Sửa máy đào, máy ủi, xe lu"
+            title="Sửa máy đào"
             description="Sửa tại xưởng ở phường Nam Nha Trang hoặc mang đồ nghề đến tận công trình. Nhận cả máy xúc và xe tải công trình."
             onDark
             display
@@ -28,9 +28,6 @@ export function Repair() {
           <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-ink-soft">
             <a href={getServicePath(ServicePageSlug.ExcavatorRepair)} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white">
               Sửa máy đào
-            </a>
-            <a href={getServicePath(ServicePageSlug.DozerRollerRepair)} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white">
-              Sửa máy ủi, xe lu
             </a>
           </p>
 

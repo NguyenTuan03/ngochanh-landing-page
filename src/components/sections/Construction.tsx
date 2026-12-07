@@ -12,7 +12,7 @@ export function Construction() {
   return (
     <Section id={SectionId.Construction} labelledBy={HEADING_ID}>
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <SectionHeading id={HEADING_ID} title="Thi công đào đắp bằng máy đào" />
+        <SectionHeading id={HEADING_ID} title="Thi công san lấp, đào đất bằng máy đào" />
         <div className="flex flex-wrap gap-6">
           <TextLink href={getServicePath(ServicePageSlug.Earthwork)}>Chi tiết thi công</TextLink>
           <TextLink href={toHash(SectionId.Contact)}>Khảo sát miễn phí</TextLink>

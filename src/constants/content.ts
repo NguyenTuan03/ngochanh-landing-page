@@ -30,31 +30,26 @@ export const NAV_ITEMS: NavItem[] = ALL_NAV_ITEMS.filter((item) => item.id !== S
 export const HERO_STATS: string[] = [
   `Thành lập ${COMPANY.foundedYear}`,
   "Sửa lưu động tận công trình",
-  "Phục vụ toàn tỉnh Khánh Hòa",
+  "Phục vụ Nha Trang và vùng lân cận",
 ];
 
 export const REPAIR_SERVICES: TextItem[] = [
-  { title: "Động cơ diesel", description: "Đại tu, thay piston, xéc-măng, bơm cao áp; máy yếu, khói đen, hao dầu." },
-  { title: "Thủy lực", description: "Bơm, xi lanh, van chia, ống dầu: tìm chỗ rò, khắc phục máy yếu áp." },
-  { title: "Gầm và bánh xích", description: "Thay xích, con lăn, bánh sao, căng chỉnh gầm máy đào, máy ủi." },
+  { title: "Gầm và bánh xích", description: "Thay xích, con lăn, bánh sao, căng chỉnh gầm máy đào." },
   { title: "Hàn, gia công", description: "Hàn đắp gầu, phục hồi cần, tiện chi tiết theo mẫu." },
-  { title: "Điện, cảm biến", description: "Dò chập, thay cảm biến, sửa bảng điều khiển." },
   { title: "Sửa lưu động", description: "Thợ chở đồ nghề đến công trình khi máy nằm tại chỗ." },
 ];
 
 export const CONSTRUCTION_SERVICES: TextItem[] = [
-  { title: "Đào móng công trình", description: "Đào móng nhà ở, nhà xưởng, công trình dân dụng đúng cao độ thiết kế." },
-  { title: "Đào mương, rãnh kỹ thuật", description: "Đào rãnh thoát nước, mương điện, cấp nước cho hạ tầng." },
-  { title: "San lấp, chuẩn bị mặt bằng", description: "San ủi, lu lèn, tạo mặt bằng sẵn sàng thi công." },
-  { title: "Phá dỡ công trình", description: "Phá dỡ nhà cũ, kết cấu bê tông bằng máy đào gắn búa." },
-  { title: "Dọn dẹp, vận chuyển xà bần", description: "Bốc xúc và chở xà bần, đất thải bằng xe tải." },
-  { title: "Hạ tầng dân dụng", description: "Thi công đường nội bộ, công trình công ích quy mô vừa và nhỏ." },
+  { title: "San lấp mặt bằng", description: "San ủi, lu lèn, tạo mặt bằng sẵn sàng thi công cho nhà ở, nhà xưởng, kho bãi." },
+  { title: "Đào đất", description: "Đào móng, đào mương, rãnh kỹ thuật bằng máy đào 1,2 m³ và 1,8 m³." },
+  { title: "Tà luy", description: "Đào, tạo và vét mái tà luy cho nền đường, mặt bằng và sườn đồi." },
+  { title: "Phá dỡ công trình", description: "Phá dỡ nhà cũ và công trình bằng máy đào 1,2 m³ và 1,8 m³." },
+  { title: "Thi công công trình", description: "Thi công phần đất cho đường nội bộ, công trình dân dụng và công ích quy mô vừa và nhỏ." },
 ];
 
 export const CLIENT_GROUPS: TextItem[] = [
   { title: "Nhà thầu xây dựng", description: "Cung cấp máy và thợ cho phần đất, nền móng." },
   { title: "Chủ đầu tư dự án", description: "Chuẩn bị mặt bằng cho khu dân cư, nhà xưởng." },
-  { title: "Hộ gia đình", description: "Đào móng, san nền, phá dỡ nhà cũ." },
   { title: "Chủ máy, đội xe", description: "Sửa chữa, bảo dưỡng định kỳ cho đội máy." },
   { title: "Công trình công ích", description: "Đường, mương thoát nước, hạ tầng địa phương." },
   { title: "Doanh nghiệp, KCN", description: "Hạ tầng nội bộ và bảo trì thiết bị." },
@@ -82,9 +77,6 @@ export const REGION_OPTIONS: RegionOption[] = [
   { value: Region.NinhHoa, label: "Ninh Hòa" },
   { value: Region.DienKhanh, label: "Diên Khánh" },
   { value: Region.CamLam, label: "Cam Lâm" },
-  { value: Region.VanNinh, label: "Vạn Ninh" },
-  { value: Region.KhanhVinh, label: "Khánh Vĩnh" },
-  { value: Region.KhanhSon, label: "Khánh Sơn" },
   { value: Region.Other, label: "Khu vực khác" },
 ];
 
@@ -93,15 +85,15 @@ export const SERVICE_AREAS: string[] = REGION_OPTIONS.filter((option) => option.
 export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "Ngọc Hạnh NT sửa chữa những loại máy nào?",
-    answer: `Máy đào, máy ủi, máy xúc, xe lu và xe tải công trình — tại xưởng ở ${getFullAddress()} hoặc sửa lưu động tận công trình.`,
+    answer: `Máy đào, máy xúc và xe tải công trình — tại xưởng ở ${getFullAddress()} hoặc sửa lưu động tận công trình.`,
   },
   {
     question: "Máy hỏng ở công trường thì có thợ đến tận nơi không?",
-    answer: "Có. Thợ mang đồ nghề đến tận công trình trong tỉnh Khánh Hòa để chẩn đoán và sửa tại chỗ, giảm thời gian máy nằm chờ.",
+    answer: "Có. Thợ mang đồ nghề đến tận công trình ở các khu vực xưởng phục vụ để chẩn đoán và sửa tại chỗ, giảm thời gian máy nằm chờ.",
   },
   {
     question: "Công ty nhận thi công ở những khu vực nào?",
-    answer: `Toàn tỉnh Khánh Hòa: ${SERVICE_AREAS.join(", ")}.`,
+    answer: `Xưởng nhận thi công tại ${SERVICE_AREAS.join(", ")}.`,
   },
   {
     question: "Làm sao để nhận báo giá thi công hoặc sửa chữa?",
@@ -118,7 +110,6 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     title: "Dịch vụ",
     lines: [
       { label: "Sửa máy đào Nha Trang", href: getServicePath(ServicePageSlug.ExcavatorRepair) },
-      { label: "Sửa máy ủi, xe lu", href: getServicePath(ServicePageSlug.DozerRollerRepair) },
       { label: "Thi công đào đắp, san lấp", href: getServicePath(ServicePageSlug.Earthwork) },
     ],
   },

@@ -20,7 +20,7 @@ export function Clients() {
       <div>
         <SectionHeading
           id={HEADING_ID}
-          title="Nhận việc cho nhà thầu, chủ đầu tư và hộ gia đình"
+          title="Nhận việc cho nhà thầu và chủ đầu tư"
           description={formatAreas(SERVICE_AREAS)}
           className="mb-7"
         />

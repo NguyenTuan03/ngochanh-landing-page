@@ -11,7 +11,7 @@ export const IMAGE_ASSETS: Record<ImageSlot, ImageAsset> = {
   },
   [ImageSlot.AboutMechanic]: {
     src: "/images/about-mechanic.jpg",
-    alt: "Thợ kỹ thuật sửa chữa động cơ máy công trình",
+    alt: "Thợ kỹ thuật sửa chữa máy công trình",
     placeholder: "Ảnh: thợ kỹ thuật",
   },
   [ImageSlot.AboutTeam]: {

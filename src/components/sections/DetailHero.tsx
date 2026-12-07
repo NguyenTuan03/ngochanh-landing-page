@@ -6,7 +6,7 @@ import { SiteImage } from "@/components/ui/SiteImage";
 import { COMPANY } from "@/constants/company";
 import { ButtonSize, ButtonVariant, HeadingTag, SectionId, SectionTone } from "@/constants/enums";
 import type { ImageSlot } from "@/constants/enums";
-import { getPhoneHref, toHash } from "@/lib/utils";
+import { getPhoneHref, getZaloUrl } from "@/lib/utils";
 
 const HEADING_ID = "detail-heading";
 
@@ -35,8 +35,8 @@ export function DetailHero({ heading, intro, imageSlot }: DetailHeroProps) {
           <ButtonLink href={getPhoneHref(SectionId.Contact)} size={ButtonSize.Lg} className="font-bold">
             Gọi {COMPANY.phoneDisplay}
           </ButtonLink>
-          <ButtonLink href={toHash(SectionId.Contact)} variant={ButtonVariant.Outline} size={ButtonSize.Lg}>
-            Gửi yêu cầu báo giá
+          <ButtonLink href={getZaloUrl()} variant={ButtonVariant.Outline} size={ButtonSize.Lg} external>
+            Nhắn Zalo báo giá
           </ButtonLink>
         </div>
       </div>

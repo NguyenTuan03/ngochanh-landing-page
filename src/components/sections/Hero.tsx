@@ -4,7 +4,7 @@ import { COMPANY } from "@/constants/company";
 import { HERO_STATS } from "@/constants/content";
 import { SiteImage } from "@/components/ui/SiteImage";
 import { ButtonSize, ButtonVariant, ImageSlot, SectionId } from "@/constants/enums";
-import { getPhoneHref, toHash } from "@/lib/utils";
+import { getPhoneHref, getZaloUrl } from "@/lib/utils";
 
 const HEADING_ID = "hero-heading";
 
@@ -27,8 +27,8 @@ export function Hero() {
         </h1>
         <p className="mb-9 max-w-[620px] text-lg leading-[1.65] text-ink-soft">{COMPANY.description}</p>
         <div className="flex flex-wrap gap-3.5">
-          <ButtonLink href={toHash(SectionId.Contact)} size={ButtonSize.Lg} className="font-bold">
-            Nhận báo giá
+          <ButtonLink href={getZaloUrl()} size={ButtonSize.Lg} className="font-bold" external>
+            Nhắn Zalo báo giá
           </ButtonLink>
           <ButtonLink href={getPhoneHref(SectionId.Contact)} variant={ButtonVariant.OutlineOnDark} size={ButtonSize.Lg}>
             Gọi {COMPANY.phoneDisplay}

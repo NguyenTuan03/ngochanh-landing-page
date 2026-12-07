@@ -24,7 +24,6 @@ Company details and site copy are centralized in `src/constants/company.ts` and 
 - **Language:** TypeScript `^5` (`strict: true`)
 - **Styling:** Tailwind CSS `4.3.3` + `@tailwindcss/turbopack`
 - **Icons & Fonts:** `lucide-react`, `@fontsource/barlow-condensed` (600, 700, 800), `@fontsource/be-vietnam-pro` (400, 500, 600, 700)
-- **Email / Cloud:** `@aws-sdk/client-sesv2` (email delivery via Amazon SES on AWS Amplify Hosting), `server-only`
 - **Linting & Package Manager:** ESLint `^9` (`eslint-config-next`), Yarn `1.22.22`, Node.js `>=20.9.0 <23`
 
 ---
@@ -37,9 +36,8 @@ Company details and site copy are centralized in `src/constants/company.ts` and 
 ├── next.config.ts                  # Next.js config (Turbopack, cacheComponents)
 ├── package.json                    # Dependencies and scripts
 ├── tsconfig.json                   # TypeScript config (alias @/* -> ./src/*)
-├── .env.example                    # Environment variable template (SITE_URL, SES, CONTACT_TO_EMAIL)
+├── .env.example                    # Environment variable template (SITE_URL)
 ├── docs/
-│   ├── aws-ses-setup.md            # Amazon SES & Amplify IAM compute role setup guide
 │   ├── image-credits.md            # Stock image suggestions and licensing notes
 │   └── brand/                      # SVG/PNG brand logo assets and usage guidelines
 ├── public/images/                  # Photos displayed on the landing page
@@ -50,7 +48,6 @@ Company details and site copy are centralized in `src/constants/company.ts` and 
     │   ├── layout.tsx              # Root layout, SEO metadata, OpenGraph, skip-link (#noi-dung)
     │   ├── page.tsx                # Home page composing all sections + JSON-LD
     │   ├── globals.css             # Tailwind v4 @theme tokens, focus-visible, reduced-motion
-    │   ├── actions/contact.ts      # Server Action handling contact form submissions
     │   ├── robots.ts               # Generates /robots.txt (including AI crawler rules)
     │   ├── sitemap.ts              # Generates /sitemap.xml
     │   └── llms.txt/route.ts       # /llms.txt endpoint exposing structured plain-text info for LLMs
@@ -64,12 +61,9 @@ Company details and site copy are centralized in `src/constants/company.ts` and 
     │   ├── images.ts               # Mapping from ImageSlot to public/images/ assets
     │   └── logo.ts                 # Logo configuration
     ├── lib/
-    │   ├── contact-validation.ts   # Contact form validation & bot detection helpers
-    │   ├── mailer.ts               # AWS SESv2 email builder and sender
     │   ├── structured-data.ts      # Schema.org JSON-LD builder (Business + FAQPage)
     │   └── utils.ts                # Shared utilities (cn, toHash, getPhoneHref, toJsonLd, etc.)
     └── types/
-        ├── contact.ts              # Contact form types (ContactRequest, ContactState, etc.)
         └── content.ts              # Content and company info interfaces
 ```
 
@@ -89,20 +83,12 @@ The home page renders the following sections in order:
 8. `Projects`: Recent projects showcase.
 9. `Testimonials`: Component implemented, currently commented out in `src/app/page.tsx` pending real customer quotes.
 10. `Faq`: 5 frequently asked questions (`FAQ_ITEMS`) rendered as accordions.
-11. `Contact` & `ContactForm`: Direct contact information alongside the quote request form.
+11. `Contact`: Zalo and phone buttons for quotes, plus the workshop map and opening hours (no web form; customers contact via Zalo or phone).
 12. `Footer`: Service summary, contact links, and company details.
 
-### 4.2. Contact Form & Anti-Spam Flow
-- `ContactForm` (`src/components/sections/ContactForm.tsx`) uses React's `useActionState` to invoke the `submitContact` Server Action (`src/app/actions/contact.ts`).
-- `parseContactForm` (`src/lib/contact-validation.ts`) validates:
-  - Name (required, max 80 characters).
-  - Vietnamese phone number matching `/^(\+84|84|0)\d{9,10}$/` after stripping spaces, dots, and hyphens.
-  - Service (`ServiceType` enum) and Region (`Region` enum).
-  - Work description (optional, max 1000 characters).
-- Bot protection (`isLikelyBot`): checks a hidden honeypot field (`website`) and enforces a minimum fill duration (`MIN_FILL_TIME_MS = 3000` ms). Suspected bots receive a silent fake-success response without triggering email delivery.
-- Email delivery (`src/lib/mailer.ts`):
-  - Uses `SESv2Client` (`@aws-sdk/client-sesv2`) authenticated via AWS Amplify's IAM compute role (no static AWS access keys in code or env vars).
-  - If `SES_REGION` or `SES_FROM_EMAIL` is unset, delivery returns `DeliveryStatus.Skipped` and logs the request server-side with the phone number masked.
+### 4.2. Contact Flow
+- There is no contact form. Quotes go through Zalo (`getZaloUrl()` in `src/lib/utils.ts`, number from `COMPANY.zaloPhone`) or a `tel:` link (`getPhoneHref`).
+- Entry points: `Hero`, `DetailHero`, `Contact`, `CtaBand`, and the floating `ZaloButton` in `layout.tsx`.
 
 ### 4.3. SEO, Accessibility & AI Search Readiness
 - **Metadata (`src/app/layout.tsx`):** Configures `metadataBase`, Vietnamese title/description/keywords, canonical `/`, OpenGraph (`vi_VN`), Twitter Card (`summary_large_image`), and `robots: { index: true, follow: true }`.
@@ -111,7 +97,7 @@ The home page renders the following sections in order:
   - `/robots.txt` (`src/app/robots.ts`): allows `*` and AI crawlers (`GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `Claude-SearchBot`, `PerplexityBot`, `Google-Extended`), referencing `sitemap.xml`.
   - `/sitemap.xml` (`src/app/sitemap.ts`): exposes the canonical site URL and `COMPANY.lastUpdated`.
   - `/llms.txt` (`src/app/llms.txt/route.ts`): serves a plain-text Markdown summary of company details and services for LLMs.
-- **Accessibility:** Sets `lang="vi"`, provides a skip-link to `#noi-dung`, binds `aria-invalid`/`aria-describedby`/`role="status"` on form controls, styles `:focus-visible`, and respects `prefers-reduced-motion`.
+- **Accessibility:** Sets `lang="vi"`, provides a skip-link to `#noi-dung`, styles `:focus-visible`, and respects `prefers-reduced-motion`.
 
 ---
 
@@ -136,9 +122,6 @@ Defined in `src/app/globals.css` and `docs/brand/README.md`:
 | Variable | Purpose |
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | Production base URL without trailing slash (defaults to `http://localhost:3000`) |
-| `SES_REGION` | AWS region for Amazon SES (e.g. `ap-southeast-1`) |
-| `SES_FROM_EMAIL` | Verified sender email address in SES |
-| `CONTACT_TO_EMAIL` | Recipient email address (defaults to `COMPANY.email`) |
 
 ### 6.2. Scripts (`package.json`)
 - `yarn dev`: Start Next.js development server
@@ -149,7 +132,7 @@ Defined in `src/app/globals.css` and `docs/brand/README.md`:
 
 ### 6.3. AWS Amplify Deployment (`amplify.yml`)
 - `preBuild`: `yarn install --frozen-lockfile`, `yarn tsc`, `yarn lint`
-- `build`: Exports `NEXT_PUBLIC_*`, `SES_*`, and `CONTACT_TO_EMAIL` variables to `.env.production`, then runs `yarn build`
+- `build`: Exports `NEXT_PUBLIC_*` variables to `.env.production`, then runs `yarn build`
 - `artifacts`: `.next` directory
 
 ### 6.4. E2E Smoke Tests (`tests/e2e_smoke.py`)
@@ -158,7 +141,7 @@ Python Playwright script (`python3 -I tests/e2e_smoke.py [base_url]`) verifying 
 2. Navigation anchors (`#sua-chua`, `#thi-cong`, `#du-an`, `#gioi-thieu`, `#lien-he`) and no broken `#` links.
 3. Skip-link focusability and target (`#noi-dung`) on `Tab`.
 4. `<details>` accordion toggling in Construction and FAQ sections.
-5. Contact form error validation and successful submission (after waiting past `MIN_FILL_TIME_MS`).
+5. Contact section has Zalo and `tel:` links and the page has no `<form>`.
 6. JSON-LD schema presence (`HomeAndConstructionBusiness` and `FAQPage` with 5 items).
 7. HTTP `200` responses for `/robots.txt`, `/sitemap.xml`, and `/llms.txt`.
 8. Zero horizontal overflow at `360px`, `390px`, `768px`, and `1280px`.
@@ -172,4 +155,3 @@ Python Playwright script (`python3 -I tests/e2e_smoke.py [base_url]`) verifying 
 
 - **Projects (`PROJECTS` in `src/constants/content.ts`):** Currently populated with placeholder titles (`[Tên công trình]`), marked with a `TODO` to replace with real project details and photos.
 - **Testimonials (`Testimonials` in `src/app/page.tsx`):** Commented out until authentic customer testimonials are available.
-- **Email Delivery:** Runs in log-only mode (`DeliveryStatus.Skipped`) until `SES_REGION` and `SES_FROM_EMAIL` are configured in the deployment environment.

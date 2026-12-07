@@ -15,7 +15,7 @@ export function About() {
       <SectionHeading
         id={HEADING_ID}
         title="Xưởng sửa máy và đội máy đào ở Nam Nha Trang"
-        description={`Hoạt động từ năm ${COMPANY.foundedYear} tại ${getFullAddress()}. Nhận sửa máy công trình và đưa máy đi đào đắp quanh Nha Trang.`}
+        description={`Hoạt động từ năm ${COMPANY.foundedYear} tại ${getFullAddress()}. Nhận sửa chữa máy đào, thi công ủi và san lấp công trình.`}
         align={HeadingAlign.Center}
         className="mb-12"
       />

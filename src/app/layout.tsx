@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(COMPANY.siteUrl),
   title: TITLE,
   description: COMPANY.description,
-  keywords: ["sửa máy đào Nha Trang", "sửa máy ủi", "sửa xe lu", "thi công máy đào Khánh Hòa", "san lấp mặt bằng", "đào móng"],
+  keywords: ["sửa máy đào Nha Trang", "thi công máy đào Khánh Hòa", "san lấp mặt bằng", "đào móng"],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

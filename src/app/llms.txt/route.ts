@@ -38,7 +38,7 @@ function buildLlmsText(): string {
     ].join("\n"),
     `## Sửa chữa xe cơ giới\n\n${toList(REPAIR_SERVICES)}`,
     `## Thi công máy đào\n\n${toList(CONSTRUCTION_SERVICES)}`,
-    `## Trang\n\n- [Trang chủ](${COMPANY.siteUrl}/): dịch vụ, hỏi đáp và form báo giá\n${toPageLinks()}`,
+    `## Trang\n\n- [Trang chủ](${COMPANY.siteUrl}/): dịch vụ, hỏi đáp và thông tin liên hệ\n${toPageLinks()}`,
     `## Khu vực phục vụ\n\n${toAreaLinks()}`,
     `## Hỏi đáp\n\n${toFaqList()}`,
   ].join("\n\n");

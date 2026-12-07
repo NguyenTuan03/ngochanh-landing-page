@@ -59,7 +59,6 @@ export interface SelectOption<TValue extends string> {
   label: string;
 }
 
-export type ServiceOption = SelectOption<ServiceType>;
 export type RegionOption = SelectOption<Region>;
 
 export interface CompanyAddress {

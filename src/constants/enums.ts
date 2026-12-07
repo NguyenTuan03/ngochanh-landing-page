@@ -13,7 +13,6 @@ export enum SectionId {
 export enum ServiceType {
   Repair = "sua-chua",
   Construction = "thi-cong",
-  Other = "khac",
 }
 
 export enum Region {
@@ -22,24 +21,6 @@ export enum Region {
   NinhHoa = "ninh-hoa",
   DienKhanh = "dien-khanh",
   CamLam = "cam-lam",
-  Other = "khac",
-}
-
-export enum ContactField {
-  Name = "name",
-  Phone = "phone",
-  Service = "service",
-  Region = "region",
-  RegionOther = "regionOther",
-  Message = "message",
-  Honeypot = "website",
-  StartedAt = "startedAt",
-}
-
-export enum FormStatus {
-  Idle = "idle",
-  Success = "success",
-  Error = "error",
 }
 
 export enum AppEnv {

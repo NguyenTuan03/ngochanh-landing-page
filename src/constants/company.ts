@@ -27,13 +27,13 @@ export const COMPANY: CompanyInfo = {
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? DEFAULT_SITE_URL).replace(/\/$/, ""),
   description:
     "Sửa chữa và thi công máy đào, san lấp mặt bằng tại Nha Trang, tỉnh Khánh Hòa.",
-  lastUpdated: "2026-11-30",
+  lastUpdated: "2026-12-07",
   geo: { latitude: 12.232774, longitude: 109.16916 },
   openingHours: [
     {
       days: [Weekday.Monday, Weekday.Tuesday, Weekday.Wednesday, Weekday.Thursday, Weekday.Friday, Weekday.Saturday],
       opens: "08:00",
-      closes: "17:30",
+      closes: "17:00",
     },
   ],
   mapsProfileUrl: MAPS_PROFILE_URL,
@@ -41,4 +41,4 @@ export const COMPANY: CompanyInfo = {
   sameAs: [MAPS_PROFILE_URL, "https://www.facebook.com/okieuhanh"],
 };
 
-export const OPENING_HOURS_TEXT = "Thứ 2 – Thứ 7, 8:00–17:30";
+export const OPENING_HOURS_TEXT = "Thứ 2 – Thứ 7, 8:00–17:00";

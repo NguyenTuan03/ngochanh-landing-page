@@ -205,42 +205,16 @@ def main():
                 d.append(f"#{sec}: details did not open on click")
         record("4 accordions open", not d, d)
 
-        # 5. Contact form
+        # 5. Contact section: không còn form, có Zalo + gọi điện
         d = []
-        form = page.locator("#lien-he form")
-        if form.count() == 0:
-            form = page.locator("form").first
-        form.locator('button[type="submit"]').click()
-        try:
-            page.wait_for_selector('[aria-invalid="true"]', timeout=8000)
-        except Exception:
-            d.append("no aria-invalid after empty submit")
-        invalid = page.evaluate("""[...document.querySelectorAll('[aria-invalid="true"]')].map(el => {
-            const ids = (el.getAttribute('aria-describedby') || '').split(/\\s+/).filter(Boolean);
-            const errs = ids.map(id => document.getElementById(id)).filter(Boolean);
-            return {name: el.name, ids, found: errs.length, text: errs.map(e => e.textContent.trim()).join(' | ')};
-        })""")
-        names = {i["name"] for i in invalid}
-        for f in ["name", "phone"]:
-            if f not in names:
-                d.append(f"field '{f}' not marked invalid")
-        for i in invalid:
-            if not i["ids"] or i["found"] != len(i["ids"]) or not i["text"]:
-                d.append(f"{i['name']}: aria-describedby={i['ids']} resolves {i['found']} / text={i['text']!r}")
-        form.locator('[name="name"]').fill("Nguyễn Văn A")
-        form.locator('[name="phone"]').fill("0905 123 456")
-        form.locator("button#service").click()
-        form.locator('[role="option"]').first.click()
-        form.locator("button#region").click()
-        form.locator('[role="option"]').first.click()
-        page.wait_for_timeout(3200)  # vượt ngưỡng chống bot MIN_FILL_TIME_MS
-        form.locator('button[type="submit"]').click()
-        try:
-            page.wait_for_function("() => [...document.querySelectorAll('[role=status]')].some(e => e.textContent.includes('Đã gửi yêu cầu'))", timeout=10000)
-        except Exception:
-            st = page.evaluate("[...document.querySelectorAll('[role=status]')].map(e=>e.textContent.trim())")
-            d.append(f"success status missing; status={st}")
-        record("5 contact form", not d, d)
+        if page.locator("form").count() != 0:
+            d.append("unexpected <form> on page")
+        sec = page.locator("#lien-he")
+        if sec.locator('a[href^="https://zalo.me/"]').count() == 0:
+            d.append("no Zalo link in contact section")
+        if sec.locator('a[href^="tel:"]').count() == 0:
+            d.append("no tel link in contact section")
+        record("5 contact section", not d, d)
 
         # 6. JSON-LD
         d = []

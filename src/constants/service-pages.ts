@@ -27,7 +27,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         question: "Sửa máy đào ở Nha Trang báo giá thế nào?",
-        answer: `Gọi ${COMPANY.phoneDisplay} hoặc gửi form với loại máy, đời máy và triệu chứng. Thợ kiểm tra rồi báo giá trước khi sửa.`,
+        answer: `Gọi hoặc nhắn Zalo ${COMPANY.phoneDisplay} với loại máy, đời máy và triệu chứng. Thợ kiểm tra rồi báo giá trước khi sửa.`,
       },
     ],
   },

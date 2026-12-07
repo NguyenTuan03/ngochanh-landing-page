@@ -1,6 +1,6 @@
 import { AREA_LINKS } from "@/constants/area-pages";
 import { COMPANY } from "@/constants/company";
-import { Region, SectionId, ServicePageSlug, ServiceType } from "@/constants/enums";
+import { Region, SectionId, ServicePageSlug } from "@/constants/enums";
 import { getEmailHref, getFullAddress, getServicePath } from "@/lib/utils";
 import type {
   FaqItem,
@@ -8,7 +8,6 @@ import type {
   NavItem,
   ProjectItem,
   RegionOption,
-  ServiceOption,
   TestimonialItem,
   TextItem,
 } from "@/types/content";
@@ -65,22 +64,15 @@ export const TESTIMONIALS: TestimonialItem[] = [
 ];
 
 
-export const SERVICE_OPTIONS: ServiceOption[] = [
-  { value: ServiceType.Repair, label: "Sửa chữa xe cơ giới" },
-  { value: ServiceType.Construction, label: "Thi công máy đào" },
-  { value: ServiceType.Other, label: "Khác" },
-];
-
 export const REGION_OPTIONS: RegionOption[] = [
   { value: Region.NhaTrang, label: "Nha Trang" },
   { value: Region.CamRanh, label: "Cam Ranh" },
   { value: Region.NinhHoa, label: "Ninh Hòa" },
   { value: Region.DienKhanh, label: "Diên Khánh" },
   { value: Region.CamLam, label: "Cam Lâm" },
-  { value: Region.Other, label: "Khu vực khác" },
 ];
 
-export const SERVICE_AREAS: string[] = REGION_OPTIONS.filter((option) => option.value !== Region.Other).map((option) => option.label);
+export const SERVICE_AREAS: string[] = REGION_OPTIONS.map((option) => option.label);
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
@@ -97,7 +89,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: "Làm sao để nhận báo giá thi công hoặc sửa chữa?",
-    answer: "Gọi điện hoặc gửi form liên hệ với loại máy, tình trạng hỏng hoặc khối lượng thi công. Chúng tôi khảo sát miễn phí và gọi lại báo giá.",
+    answer: "Nhắn Zalo hoặc gọi điện với loại máy, tình trạng hỏng hoặc khối lượng thi công. Chúng tôi khảo sát miễn phí và báo giá trước khi làm.",
   },
   {
     question: "Ngọc Hạnh NT hoạt động từ khi nào?",
